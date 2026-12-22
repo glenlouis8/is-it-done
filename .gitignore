@@ -1,0 +1,8 @@
+HANDOFF.md
+CLAUDE.md
+AGENTS.md
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
