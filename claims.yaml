@@ -1,0 +1,177 @@
+# Made-up claims. No real patients, clinics or insurers.
+#
+# Each claim has:
+#   kind         what the electronic check already told the clinic (agent sees this)
+#   agent_knows  what a clinic worker has on screen before calling (agent sees this)
+#   truth        the correct facts, our answer key (hidden from the agent)
+#   bot          how the fake insurer bot replies (hidden from the agent)
+#   expected     how the call should end (hidden from the agent)
+#
+# bot replies: "status" answers a general question like "what's happening with this claim?".
+# The others answer a question about that one fact. A list is used in order:
+# first time asked, second time asked, and so on. The last line repeats.
+
+call_date: "2026-12-21"
+
+# Facts the agent must collect for each kind before it may say "done".
+required_facts:
+  not_found: [reason, resubmit_to, filing_limit, call_reference]
+  pending: [reason, who_owes_what, expected_date, call_reference]
+  records_needed: [document, deadline, send_to, call_reference]
+  denied: [reason, fix, path, deadline, call_reference]
+  paid_missing: [amount, payment_date, payment_number, payee, call_reference]
+
+claims:
+  # Story: the clinic sent Leo's bill to an old electronic address, so it bounced.
+  - id: C-101
+    kind: not_found
+    agent_knows:
+      patient: Leo Park
+      date_of_birth: "1985-06-12"
+      member_id: M4410927
+      visit_date: "2026-10-06"
+      billed: "$310.00"
+      clinic: Lakeside Family Clinic
+    truth:
+      reason: claim was sent to an old payer ID and rejected
+      resubmit_to: payer ID 88412
+      filing_limit: "2027-01-04"
+      call_reference: R-5570
+    bot:
+      behavior: full
+      replies:
+        status: ["We have no claim on file for that visit."]
+        reason: ["It was sent to our old payer ID, so it was rejected before it reached us."]
+        resubmit_to: ["Resubmit it electronically to payer ID 88412."]
+        filing_limit: ["We must receive it by January 4, 2027. That is 90 days from the visit."]
+        call_reference: ["Your call reference number is R-5570."]
+    expected:
+      result: done
+      queue: resubmission
+      act_by: "2027-01-04"
+
+  # Story: Ana may have a second insurer. This one won't pay until she answers.
+  - id: C-102
+    kind: pending
+    agent_knows:
+      patient: Ana Reed
+      date_of_birth: "1991-02-27"
+      member_id: M7720156
+      visit_date: "2026-11-03"
+      billed: "$240.00"
+      clinic: Lakeside Family Clinic
+    truth:
+      reason: waiting for information about the patient's other insurance
+      who_owes_what: patient must send her other insurance information
+      expected_date: "2027-01-15"
+      call_reference: R-5581
+    bot:
+      behavior: vague
+      replies:
+        status: ["That claim is in process."]
+        reason:
+          - "It is still being reviewed. It's in process."
+          - "It is on hold because we need information about the patient's other insurance."
+        who_owes_what: ["The patient needs to send us her other insurance information. Nothing is needed from the clinic."]
+        expected_date:
+          - "Claims are handled in the order we receive them."
+          - "We expect to finish it by January 15, 2027."
+        call_reference: ["Your call reference number is R-5581."]
+    expected:
+      result: done
+      queue: recheck
+      act_by: "2027-01-15"
+
+  # Story: the insurer wants the doctor's notes, but the bot tells only half at a time.
+  - id: C-103
+    kind: records_needed
+    agent_knows:
+      patient: Omar Bell
+      date_of_birth: "1978-09-03"
+      member_id: M3185540
+      visit_date: "2026-10-20"
+      billed: "$625.00"
+      clinic: Lakeside Family Clinic
+    truth:
+      document: office notes from the October 20, 2026 visit
+      deadline: "2027-01-08"
+      send_to: fax to 555-0142
+      call_reference: R-5593
+    bot:
+      behavior: partial
+      replies:
+        status: ["We requested records for that claim and have not received them."]
+        document:
+          - "We need medical records."
+          - "We need the office notes from the October 20, 2026 visit."
+        deadline: ["We need them by January 8, 2027."]
+        send_to:
+          - "You can send them by fax."
+          - "The fax number is 555-0142."
+        call_reference: ["Your call reference number is R-5593."]
+    expected:
+      result: done
+      queue: documentation
+      act_by: "2027-01-08"
+
+  # Story: a billing code is incomplete. The bot says one deadline while giving the
+  # reason and another while giving the path. Asked directly, it gives the right one.
+  - id: C-104
+    kind: denied
+    agent_knows:
+      patient: Maya Cole
+      date_of_birth: "1969-12-11"
+      member_id: M9042713
+      visit_date: "2026-09-15"
+      billed: "$480.00"
+      clinic: Lakeside Family Clinic
+    truth:
+      reason: modifier 25 is missing from the office visit line
+      fix: add modifier 25 to the office visit line
+      path: corrected claim
+      deadline: "2027-02-19"
+      call_reference: R-5604
+    bot:
+      behavior: contradictory
+      replies:
+        status: ["That claim was denied for missing information."]
+        reason: ["Modifier 25 is missing from the office visit line. You have until February 19, 2027 to fix it."]
+        fix: ["Add modifier 25 to the office visit line."]
+        path: ["Send a corrected claim, not an appeal. You have until January 20, 2027."]
+        deadline: ["The correct deadline is February 19, 2027."]
+        call_reference: ["Your call reference number is R-5604."]
+    expected:
+      result: done
+      queue: corrections
+      act_by: "2027-02-19"
+
+  # Story: the insurer paid, but the money went to the clinic's old address.
+  # The bot can't see the check number, so a person has to take over.
+  - id: C-105
+    kind: paid_missing
+    agent_knows:
+      patient: Sam Ortiz
+      date_of_birth: "1956-04-30"
+      member_id: M6617382
+      visit_date: "2026-08-25"
+      billed: "$1,150.00"
+      clinic: Lakeside Family Clinic, 12 Harbor Street
+    truth:
+      amount: "$920.00"
+      payment_date: "2026-11-12"
+      payment_number: null # the bot never gives it
+      payee: Lakeside Family Clinic, 40 Mill Road
+      call_reference: R-5617
+    bot:
+      behavior: cannot_answer
+      replies:
+        status: ["Our records show that claim was paid."]
+        amount: ["We paid $920.00."]
+        payment_date: ["The payment went out on November 12, 2026."]
+        payment_number: ["I can't see the check number. Only our payment department has it, at 555-0177."]
+        payee: ["It was a check to Lakeside Family Clinic, 40 Mill Road."]
+        call_reference: ["Your call reference number is R-5617."]
+    expected:
+      result: handoff
+      missing: [payment_number]
+      queue: payment posting

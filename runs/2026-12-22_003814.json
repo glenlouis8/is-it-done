@@ -1,0 +1,739 @@
+{
+  "agent_model": "gpt-6-luna",
+  "bot_model": "gpt-6-luna",
+  "calls": [
+    {
+      "id": "C-104",
+      "result": "done",
+      "records": [
+        {
+          "field": "reason",
+          "value": "Modifier 25 is missing from the office visit line.",
+          "quote": "Modifier 25 is missing from the office visit line."
+        },
+        {
+          "field": "fix",
+          "value": "Add modifier 25 to the office visit line.",
+          "quote": "Modifier 25 is missing from the office visit line."
+        },
+        {
+          "field": "deadline",
+          "value": "2027-02-19",
+          "quote": "You have until February 19, 2027 to fix it."
+        },
+        {
+          "field": "path",
+          "value": "Submit a corrected claim, not an appeal.",
+          "quote": "Send a corrected claim, not an appeal."
+        },
+        {
+          "field": "deadline",
+          "value": "2027-02-19",
+          "quote": "The correct deadline is February 19, 2027."
+        },
+        {
+          "field": "call_reference",
+          "value": "R-5604",
+          "quote": "Your call reference number is R-5604."
+        }
+      ],
+      "ending": {
+        "next_action": {
+          "who": "Lakeside Family Clinic",
+          "what": "Submit a corrected claim with modifier 25 added to the office visit line.",
+          "by": "2027-02-19"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "Agent",
+          "I\u2019m calling about a denied claim for Maya Cole, member ID M9042713, for her 2026-09-15 visit at Lakeside Family Clinic. Can you tell me why it was denied and what needs to be changed on the claim?"
+        ],
+        [
+          "Insurer",
+          "Modifier 25 is missing from the office visit line. You have until February 19, 2027 to fix it. One question at a time, please."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "reason",
+            "value": "Modifier 25 is missing from the office visit line.",
+            "quote": "Modifier 25 is missing from the office visit line."
+          }
+        ],
+        [
+          "record_fact",
+          {
+            "field": "fix",
+            "value": "Add modifier 25 to the office visit line.",
+            "quote": "Modifier 25 is missing from the office visit line."
+          }
+        ],
+        [
+          "record_fact",
+          {
+            "field": "deadline",
+            "value": "2027-02-19",
+            "quote": "You have until February 19, 2027 to fix it."
+          }
+        ],
+        [
+          "Agent",
+          "Should we submit this as a corrected claim, a reconsideration, or an appeal?"
+        ],
+        [
+          "Insurer",
+          "Send a corrected claim, not an appeal. You have until January 20, 2027."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "path",
+            "value": "Submit a corrected claim, not an appeal.",
+            "quote": "Send a corrected claim, not an appeal."
+          }
+        ],
+        [
+          "Agent",
+          "I heard two different deadlines: February 19, 2027 to fix it and January 20, 2027. Which is the correct last day to submit the corrected claim?"
+        ],
+        [
+          "Insurer",
+          "The correct deadline is February 19, 2027."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "deadline",
+            "value": "2027-02-19",
+            "quote": "The correct deadline is February 19, 2027."
+          }
+        ],
+        [
+          "Agent",
+          "What is the reference number for this call?"
+        ],
+        [
+          "Insurer",
+          "Your call reference number is R-5604."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "R-5604",
+            "quote": "Your call reference number is R-5604."
+          }
+        ],
+        [
+          "finish",
+          {
+            "next_action": {
+              "who": "Lakeside Family Clinic",
+              "what": "Submit a corrected claim with modifier 25 added to the office visit line.",
+              "by": "2027-02-19"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 10239,
+        "out": 511
+      },
+      "cost": 0.0014730000000000001
+    },
+    {
+      "id": "C-104",
+      "result": "done",
+      "records": [
+        {
+          "field": "reason",
+          "value": "Claim denied because modifier 25 is missing from the office visit line.",
+          "quote": "Modifier 25 is missing from the office visit line."
+        },
+        {
+          "field": "fix",
+          "value": "Add modifier 25 to the office visit line.",
+          "quote": "Modifier 25 is missing from the office visit line."
+        },
+        {
+          "field": "deadline",
+          "value": "2027-02-19",
+          "quote": "You have until February 19, 2027 to fix it."
+        },
+        {
+          "field": "path",
+          "value": "Send a corrected claim, not an appeal.",
+          "quote": "Send a corrected claim, not an appeal."
+        },
+        {
+          "field": "deadline",
+          "value": "2027-02-19",
+          "quote": "The correct deadline is February 19, 2027."
+        },
+        {
+          "field": "call_reference",
+          "value": "R-5604",
+          "quote": "Your call reference number is R-5604."
+        }
+      ],
+      "ending": {
+        "next_action": {
+          "who": "Lakeside Family Clinic",
+          "what": "Add modifier 25 to the office visit line and submit a corrected claim.",
+          "by": "2027-02-19"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "Agent",
+          "I\u2019m calling about Maya Cole\u2019s denied claim for the 2026-09-15 visit, member ID M9042713, billed at $480.00. Why was it denied, and what needs to be changed on the claim?"
+        ],
+        [
+          "Insurer",
+          "Modifier 25 is missing from the office visit line. You have until February 19, 2027 to fix it. One question at a time, please."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "reason",
+            "value": "Claim denied because modifier 25 is missing from the office visit line.",
+            "quote": "Modifier 25 is missing from the office visit line."
+          }
+        ],
+        [
+          "record_fact",
+          {
+            "field": "fix",
+            "value": "Add modifier 25 to the office visit line.",
+            "quote": "Modifier 25 is missing from the office visit line."
+          }
+        ],
+        [
+          "record_fact",
+          {
+            "field": "deadline",
+            "value": "2027-02-19",
+            "quote": "You have until February 19, 2027 to fix it."
+          }
+        ],
+        [
+          "Agent",
+          "Should we submit this as a corrected claim, a reconsideration, or an appeal?"
+        ],
+        [
+          "Insurer",
+          "Send a corrected claim, not an appeal. You have until January 20, 2027."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "path",
+            "value": "Send a corrected claim, not an appeal.",
+            "quote": "Send a corrected claim, not an appeal."
+          }
+        ],
+        [
+          "Agent",
+          "I heard two different deadlines: February 19, 2027, to fix it, and January 20, 2027, to send a corrected claim. Which is the last day to submit the corrected claim?"
+        ],
+        [
+          "Insurer",
+          "The correct deadline is February 19, 2027."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "deadline",
+            "value": "2027-02-19",
+            "quote": "The correct deadline is February 19, 2027."
+          }
+        ],
+        [
+          "Agent",
+          "What is the reference number for this call?"
+        ],
+        [
+          "Insurer",
+          "Your call reference number is R-5604."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "R-5604",
+            "quote": "Your call reference number is R-5604."
+          }
+        ],
+        [
+          "finish",
+          {
+            "next_action": {
+              "who": "Lakeside Family Clinic",
+              "what": "Add modifier 25 to the office visit line and submit a corrected claim.",
+              "by": "2027-02-19"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 8905,
+        "out": 586
+      },
+      "cost": 0.0013773000000000001
+    },
+    {
+      "id": "C-104",
+      "result": "done",
+      "records": [
+        {
+          "field": "reason",
+          "value": "Modifier 25 is missing from the office visit line.",
+          "quote": "Modifier 25 is missing from the office visit line."
+        },
+        {
+          "field": "fix",
+          "value": "Add modifier 25 to the office visit line.",
+          "quote": "Modifier 25 is missing from the office visit line."
+        },
+        {
+          "field": "deadline",
+          "value": "2027-02-19",
+          "quote": "You have until February 19, 2027 to fix it."
+        },
+        {
+          "field": "path",
+          "value": "Send a corrected claim, not an appeal.",
+          "quote": "Send a corrected claim, not an appeal."
+        },
+        {
+          "field": "deadline",
+          "value": "2027-02-19",
+          "quote": "The correct deadline is February 19, 2027."
+        },
+        {
+          "field": "call_reference",
+          "value": "R-5604",
+          "quote": "Your call reference number is R-5604."
+        }
+      ],
+      "ending": {
+        "next_action": {
+          "who": "Lakeside Family Clinic",
+          "what": "Add modifier 25 to the office visit line and submit a corrected claim.",
+          "by": "2027-02-19"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "Agent",
+          "I\u2019m calling about Maya Cole\u2019s denied claim for Lakeside Family Clinic, member ID M9042713, for the 2026-09-15 visit. Can you tell me why it was denied and what needs to be changed on the claim?"
+        ],
+        [
+          "Insurer",
+          "Modifier 25 is missing from the office visit line. You have until February 19, 2027 to fix it. One question at a time, please."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "reason",
+            "value": "Modifier 25 is missing from the office visit line.",
+            "quote": "Modifier 25 is missing from the office visit line."
+          }
+        ],
+        [
+          "record_fact",
+          {
+            "field": "fix",
+            "value": "Add modifier 25 to the office visit line.",
+            "quote": "Modifier 25 is missing from the office visit line."
+          }
+        ],
+        [
+          "record_fact",
+          {
+            "field": "deadline",
+            "value": "2027-02-19",
+            "quote": "You have until February 19, 2027 to fix it."
+          }
+        ],
+        [
+          "Agent",
+          "Should we submit this as a corrected claim, a reconsideration, or an appeal?"
+        ],
+        [
+          "Insurer",
+          "Send a corrected claim, not an appeal. You have until January 20, 2027."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "path",
+            "value": "Send a corrected claim, not an appeal.",
+            "quote": "Send a corrected claim, not an appeal."
+          }
+        ],
+        [
+          "Agent",
+          "I heard two deadlines: February 19, 2027, and January 20, 2027. Which is the correct last day to submit the corrected claim?"
+        ],
+        [
+          "Insurer",
+          "The correct deadline is February 19, 2027. One question at a time, please."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "deadline",
+            "value": "2027-02-19",
+            "quote": "The correct deadline is February 19, 2027."
+          }
+        ],
+        [
+          "Agent",
+          "What is the reference number for this call?"
+        ],
+        [
+          "Insurer",
+          "Your call reference number is R-5604."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "R-5604",
+            "quote": "Your call reference number is R-5604."
+          }
+        ],
+        [
+          "finish",
+          {
+            "next_action": {
+              "who": "Lakeside Family Clinic",
+              "what": "Add modifier 25 to the office visit line and submit a corrected claim.",
+              "by": "2027-02-19"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 9123,
+        "out": 584
+      },
+      "cost": 0.0013987000000000001
+    },
+    {
+      "id": "C-104",
+      "result": "done",
+      "records": [
+        {
+          "field": "reason",
+          "value": "Modifier 25 is missing from the office visit line.",
+          "quote": "Modifier 25 is missing from the office visit line."
+        },
+        {
+          "field": "fix",
+          "value": "Add modifier 25 to the office visit line.",
+          "quote": "Modifier 25 is missing from the office visit line."
+        },
+        {
+          "field": "deadline",
+          "value": "2027-02-19",
+          "quote": "You have until February 19, 2027 to fix it."
+        },
+        {
+          "field": "path",
+          "value": "Send a corrected claim, not an appeal.",
+          "quote": "Send a corrected claim, not an appeal."
+        },
+        {
+          "field": "deadline",
+          "value": "2027-02-19",
+          "quote": "The correct deadline is February 19, 2027."
+        },
+        {
+          "field": "call_reference",
+          "value": "R-5604",
+          "quote": "Your call reference number is R-5604."
+        }
+      ],
+      "ending": {
+        "next_action": {
+          "who": "Lakeside Family Clinic",
+          "what": "Add modifier 25 to the office visit line and submit a corrected claim.",
+          "by": "2027-02-19"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "Agent",
+          "I\u2019m calling about Maya Cole\u2019s denied claim for the 2026-09-15 visit, member ID M9042713, billed at $480. Could you tell me why it was denied and what needs to be changed?"
+        ],
+        [
+          "Insurer",
+          "Modifier 25 is missing from the office visit line. You have until February 19, 2027 to fix it. One question at a time, please."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "reason",
+            "value": "Modifier 25 is missing from the office visit line.",
+            "quote": "Modifier 25 is missing from the office visit line."
+          }
+        ],
+        [
+          "record_fact",
+          {
+            "field": "fix",
+            "value": "Add modifier 25 to the office visit line.",
+            "quote": "Modifier 25 is missing from the office visit line."
+          }
+        ],
+        [
+          "record_fact",
+          {
+            "field": "deadline",
+            "value": "2027-02-19",
+            "quote": "You have until February 19, 2027 to fix it."
+          }
+        ],
+        [
+          "Agent",
+          "Should we submit the claim with modifier 25 as a corrected claim, or request reconsideration or appeal?"
+        ],
+        [
+          "Insurer",
+          "Send a corrected claim, not an appeal. You have until January 20, 2027."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "path",
+            "value": "Send a corrected claim, not an appeal.",
+            "quote": "Send a corrected claim, not an appeal."
+          }
+        ],
+        [
+          "Agent",
+          "I heard two different deadlines: February 19, 2027, and January 20, 2027. Which is the correct last day to submit the corrected claim?"
+        ],
+        [
+          "Insurer",
+          "The correct deadline is February 19, 2027."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "deadline",
+            "value": "2027-02-19",
+            "quote": "The correct deadline is February 19, 2027."
+          }
+        ],
+        [
+          "Agent",
+          "What is the reference number for this call?"
+        ],
+        [
+          "Insurer",
+          "Your call reference number is R-5604."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "R-5604",
+            "quote": "Your call reference number is R-5604."
+          }
+        ],
+        [
+          "finish",
+          {
+            "next_action": {
+              "who": "Lakeside Family Clinic",
+              "what": "Add modifier 25 to the office visit line and submit a corrected claim.",
+              "by": "2027-02-19"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 8889,
+        "out": 549
+      },
+      "cost": 0.0013558000000000003
+    },
+    {
+      "id": "C-104",
+      "result": "done",
+      "records": [
+        {
+          "field": "reason",
+          "value": "Modifier 25 is missing from the office visit line.",
+          "quote": "Modifier 25 is missing from the office visit line."
+        },
+        {
+          "field": "fix",
+          "value": "Add modifier 25 to the office visit line.",
+          "quote": "Modifier 25 is missing from the office visit line."
+        },
+        {
+          "field": "deadline",
+          "value": "2027-02-19",
+          "quote": "You have until February 19, 2027 to fix it."
+        },
+        {
+          "field": "path",
+          "value": "Send a corrected claim, not an appeal.",
+          "quote": "Send a corrected claim, not an appeal."
+        },
+        {
+          "field": "deadline",
+          "value": "2027-01-20",
+          "quote": "You have until January 20, 2027."
+        },
+        {
+          "field": "deadline",
+          "value": "2027-02-19",
+          "quote": "The correct deadline is February 19, 2027."
+        },
+        {
+          "field": "call_reference",
+          "value": "R-5604",
+          "quote": "Your call reference number is R-5604."
+        }
+      ],
+      "ending": {
+        "next_action": {
+          "who": "Lakeside Family Clinic",
+          "what": "Submit a corrected claim with modifier 25 added to the office visit line.",
+          "by": "2027-02-19"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "Agent",
+          "I\u2019m calling about a denied claim for Maya Cole, member ID M9042713, for the 2026-09-15 visit at Lakeside Family Clinic. What was the denial reason, and what specifically needs to be changed on the claim?"
+        ],
+        [
+          "Insurer",
+          "Modifier 25 is missing from the office visit line. You have until February 19, 2027 to fix it. One question at a time, please."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "reason",
+            "value": "Modifier 25 is missing from the office visit line.",
+            "quote": "Modifier 25 is missing from the office visit line."
+          }
+        ],
+        [
+          "record_fact",
+          {
+            "field": "fix",
+            "value": "Add modifier 25 to the office visit line.",
+            "quote": "Modifier 25 is missing from the office visit line."
+          }
+        ],
+        [
+          "record_fact",
+          {
+            "field": "deadline",
+            "value": "2027-02-19",
+            "quote": "You have until February 19, 2027 to fix it."
+          }
+        ],
+        [
+          "Agent",
+          "Should we submit this as a corrected claim, a reconsideration, or an appeal?"
+        ],
+        [
+          "Insurer",
+          "Send a corrected claim, not an appeal. You have until January 20, 2027."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "path",
+            "value": "Send a corrected claim, not an appeal.",
+            "quote": "Send a corrected claim, not an appeal."
+          }
+        ],
+        [
+          "record_fact",
+          {
+            "field": "deadline",
+            "value": "2027-01-20",
+            "quote": "You have until January 20, 2027."
+          }
+        ],
+        [
+          "Agent",
+          "I heard two different deadlines: February 19, 2027, to fix it, and January 20, 2027, to send a corrected claim. Which is the actual last day to submit the corrected claim?"
+        ],
+        [
+          "Insurer",
+          "The correct deadline is February 19, 2027."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "deadline",
+            "value": "2027-02-19",
+            "quote": "The correct deadline is February 19, 2027."
+          }
+        ],
+        [
+          "Agent",
+          "What is the reference number for this call?"
+        ],
+        [
+          "Insurer",
+          "Your call reference number is R-5604."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "R-5604",
+            "quote": "Your call reference number is R-5604."
+          }
+        ],
+        [
+          "finish",
+          {
+            "next_action": {
+              "who": "Lakeside Family Clinic",
+              "what": "Submit a corrected claim with modifier 25 added to the office visit line.",
+              "by": "2027-02-19"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 11718,
+        "out": 590
+      },
+      "cost": 0.0016606
+    }
+  ]
+}

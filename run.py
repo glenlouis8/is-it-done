@@ -1,0 +1,77 @@
+"""Run the calling agent against the fake insurer bot, print the calls and save them.
+
+All claims:  uv run --env-file .env python run.py
+Some:        uv run --env-file .env python run.py C-102 C-105
+"""
+
+import json
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
+from pathlib import Path
+
+import yaml
+from openai import OpenAI
+
+from agent import AGENT_MODEL, make_call
+from bot import BOT_MODEL, GREETING, InsurerBot
+
+# Dollars per million tokens (in, out), from OpenAI's models page, December 21, 2026.
+PRICES = {"gpt-6.2-sol": (2.00, 10.00), "gpt-6-luna": (0.10, 0.50)}
+
+
+def cost(model, tokens):
+    price_in, price_out = PRICES[model]
+    return (tokens["in"] * price_in + tokens["out"] * price_out) / 1_000_000
+
+
+def run_claim(claim, data, client):
+    bot = InsurerBot(claim, client)
+    call = make_call(
+        client=client,
+        ask=bot.ask,
+        greeting=GREETING,
+        call_date=data["call_date"],
+        kind=claim["kind"],
+        agent_knows=claim["agent_knows"],
+        required=data["required_facts"][claim["kind"]],
+    )
+    call["cost"] = cost(AGENT_MODEL, call["tokens"]) + cost(BOT_MODEL, bot.tokens)
+    return {"id": claim["id"], **call}
+
+
+def show(call, claim):
+    print(f"\n=== {call['id']} {claim['agent_knows']['patient']}, {claim['kind']}, bot is {claim['bot']['behavior']} ===")
+    for who, said in call["transcript"]:
+        if who in ("Agent", "Insurer"):
+            print(f"{who}: {said}")
+        elif who == "record_fact":
+            print(f"    [saved {said['field']} = {said['value']}]")
+        else:
+            print(f"    [{who}] {json.dumps(said, indent=6)}")
+    print(f"--- ended: {call['result']}, expected: {claim['expected']['result']}, cost ${call['cost']:.4f}")
+
+
+def main():
+    data = yaml.safe_load(Path("claims.yaml").read_text())
+    claims = {claim["id"]: claim for claim in data["claims"]}
+    wanted = sys.argv[1:] or list(claims)
+    if unknown := [claim_id for claim_id in wanted if claim_id not in claims]:
+        sys.exit(f"No claim {', '.join(unknown)}. Choose from: {', '.join(claims)}")
+
+    client = OpenAI()
+    with ThreadPoolExecutor(max_workers=5) as pool:  # five calls at the same time
+        calls = list(pool.map(lambda claim_id: run_claim(claims[claim_id], data, client), wanted))
+
+    for call in calls:
+        show(call, claims[call["id"]])
+    print(f"\nTotal cost: ${sum(call['cost'] for call in calls):.4f}")
+
+    path = Path("runs") / f"{datetime.now():%Y-%m-%d_%H%M%S}.json"
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(json.dumps({"agent_model": AGENT_MODEL, "bot_model": BOT_MODEL, "calls": calls}, indent=2))
+    print(f"Saved to {path}")
+
+
+if __name__ == "__main__":
+    main()
