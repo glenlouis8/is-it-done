@@ -47,10 +47,17 @@ def date_in_quote(date, quote):
     return date in dates_in(quote)
 
 
+def numbers_in(text):
+    """Every whole number in the text. $1,200.00 gives 1200, not 1 and 200 and 00."""
+    text = re.sub(r"(\d),(\d{3})\b", r"\1\2", text)
+    numbers = re.findall(r"\d+\.\d+|\d+", text)
+    return [number.rstrip("0").rstrip(".") if "." in number else number for number in numbers]  # 920.00 becomes 920
+
+
 def numbers_match(value, quote):
     """True if every number in the value is also in the quote."""
-    quote_numbers = re.findall(r"\d+", quote)
-    return all(number in quote_numbers for number in re.findall(r"\d+", value))
+    quote_numbers = numbers_in(quote)
+    return all(number in quote_numbers for number in numbers_in(value))
 
 
 def shares_a_word(value, quote):
@@ -65,7 +72,7 @@ def check_fact(fact, insurer_lines):
         return "Blocked: the insurer did not say that quote. Ask, then copy the insurer's exact words."
 
     value = fact["value"]
-    for date in re.findall(r"\d{4}-\d\d-\d\d", value):
+    for date in dates_in(value):
         if not date_in_quote(date, fact["quote"]):
             return f"Blocked: {date} is not in that quote. Ask for the full date, with the year."
         value = value.replace(date, "")  # checked, so leave it out of the number check

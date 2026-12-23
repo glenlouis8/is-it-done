@@ -124,3 +124,19 @@ def test_a_non_answer_with_a_real_quote_is_blocked(value):
 def test_an_answer_in_other_words_is_accepted():
     said = ["It was denied as a duplicate of another X-ray on the same day."]
     assert check_fact({"value": "duplicate X-ray", "quote": said[0]}, said) is None
+
+
+@pytest.mark.parametrize("value", ["$1,200.00", "$1,200", "1200"])
+def test_big_number_matches_with_or_without_the_comma(value):
+    assert numbers_match(value, "We paid $1,200.00.")
+
+
+@pytest.mark.parametrize("value, quote", [("$200", "We paid $1,200.00."), ("$20", "We paid $920.20.")])
+def test_part_of_a_big_number_does_not_match(value, quote):
+    assert not numbers_match(value, quote)
+
+
+def test_wrong_month_in_words_is_blocked():
+    quote = "We expect to finish it by January 15, 2027."
+    assert check_fact({"value": "January 15, 2027", "quote": quote}, SAID) is None
+    assert "full date" in check_fact({"value": "February 15, 2027", "quote": quote}, SAID)

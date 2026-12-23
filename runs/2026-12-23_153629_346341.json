@@ -1,0 +1,803 @@
+{
+  "agent_model": "gpt-6-luna",
+  "bot_model": "gpt-6-luna",
+  "done_check": false,
+  "calls": [
+    {
+      "id": "C-102",
+      "result": "done",
+      "records": [
+        {
+          "field": "reason",
+          "value": "The claim is on hold because information about the patient's other insurance is needed.",
+          "quote": "It is on hold because we need information about the patient's other insurance."
+        },
+        {
+          "field": "who_owes_what",
+          "value": "The patient needs to send the insurer her other insurance information; nothing is needed from the clinic.",
+          "quote": "The patient needs to send us her other insurance information. Nothing is needed from the clinic."
+        },
+        {
+          "field": "expected_date",
+          "value": "2027-01-15",
+          "quote": "We expect to finish it by January 15, 2027."
+        },
+        {
+          "field": "call_reference",
+          "value": "R-5581",
+          "quote": "Your call reference number is R-5581."
+        }
+      ],
+      "ending": {
+        "next_action": {
+          "who": "Ana Reed",
+          "what": "Send the insurer her other insurance information; Lakeside Family Clinic should check the claim again on the expected completion date.",
+          "by": "2027-01-15"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "Agent",
+          "I\u2019m checking the pending claim for Ana Reed, member ID M7720156, for the 2026-11-03 visit billed at $240.00 by Lakeside Family Clinic. Why is the claim pending?"
+        ],
+        [
+          "Insurer",
+          "It is still being reviewed. It's in process."
+        ],
+        [
+          "Agent",
+          "What specifically is the claim waiting for or being reviewed for?"
+        ],
+        [
+          "Insurer",
+          "It is on hold because we need information about the patient's other insurance."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "reason",
+            "value": "The claim is on hold because information about the patient's other insurance is needed.",
+            "quote": "It is on hold because we need information about the patient's other insurance."
+          }
+        ],
+        [
+          "Agent",
+          "Who needs to provide the other-insurance information, and what exactly must they send or do?"
+        ],
+        [
+          "Insurer",
+          "The patient needs to send us her other insurance information. Nothing is needed from the clinic."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "who_owes_what",
+            "value": "The patient needs to send the insurer her other insurance information; nothing is needed from the clinic.",
+            "quote": "The patient needs to send us her other insurance information. Nothing is needed from the clinic."
+          }
+        ],
+        [
+          "Agent",
+          "After the patient sends that information, what date do you expect to finish reviewing or decide the claim?"
+        ],
+        [
+          "Insurer",
+          "Claims are handled in the order we receive them."
+        ],
+        [
+          "Agent",
+          "Can you give a specific expected date or number of days after receiving the information for the claim decision?"
+        ],
+        [
+          "Insurer",
+          "We expect to finish it by January 15, 2027."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "expected_date",
+            "value": "2027-01-15",
+            "quote": "We expect to finish it by January 15, 2027."
+          }
+        ],
+        [
+          "Agent",
+          "What is the reference number for this call?..."
+        ],
+        [
+          "Insurer",
+          "Your call reference number is R-5581."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "R-5581",
+            "quote": "Your call reference number is R-5581."
+          }
+        ],
+        [
+          "finish",
+          {
+            "next_action": {
+              "who": "Ana Reed",
+              "what": "Send the insurer her other insurance information; Lakeside Family Clinic should check the claim again on the expected completion date.",
+              "by": "2027-01-15"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 11199,
+        "out": 627
+      },
+      "cost": 0.0017196000000000002
+    },
+    {
+      "id": "C-110",
+      "result": "done",
+      "records": [
+        {
+          "field": "reason",
+          "value": "The claim is waiting for a review by our medical team.",
+          "quote": "It is waiting for a review by our medical team."
+        },
+        {
+          "field": "who_owes_what",
+          "value": "The insurer's medical team has to finish the review; nothing is needed from the clinic or the patient.",
+          "quote": "Our medical team has to finish the review. Nothing is needed from the clinic or the patient."
+        },
+        {
+          "field": "expected_date",
+          "value": "2027-01-11",
+          "quote": "We expect to finish it by January 11, 2027."
+        },
+        {
+          "field": "call_reference",
+          "value": "R-5648",
+          "quote": "Your call reference number is R-5648."
+        }
+      ],
+      "ending": {
+        "next_action": {
+          "who": "Northgate Medical Group",
+          "what": "Check the claim status again",
+          "by": "2027-01-11"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "Agent",
+          "I\u2019m checking on a pending claim for Rosa Delgado, member ID M3391872, for the 2026-11-24 visit. Can you tell me why the claim is pending?"
+        ],
+        [
+          "Insurer",
+          "We received it on December 2, 2026. It is waiting for a review by our medical team."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "reason",
+            "value": "The claim is waiting for a review by our medical team.",
+            "quote": "It is waiting for a review by our medical team."
+          }
+        ],
+        [
+          "Agent",
+          "Does the clinic or the patient need to send anything or take any action while the medical team reviews the claim?"
+        ],
+        [
+          "Insurer",
+          "Our medical team has to finish the review. Nothing is needed from the clinic or the patient."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "who_owes_what",
+            "value": "The insurer's medical team has to finish the review; nothing is needed from the clinic or the patient.",
+            "quote": "Our medical team has to finish the review. Nothing is needed from the clinic or the patient."
+          }
+        ],
+        [
+          "Agent",
+          "When is your medical team expected to finish the review or make a decision? Please give me a specific date."
+        ],
+        [
+          "Insurer",
+          "We expect to finish it by January 11, 2027."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "expected_date",
+            "value": "2027-01-11",
+            "quote": "We expect to finish it by January 11, 2027."
+          }
+        ],
+        [
+          "Agent",
+          "Could I have the reference number for this call?"
+        ],
+        [
+          "Insurer",
+          "Your call reference number is R-5648."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "R-5648",
+            "quote": "Your call reference number is R-5648."
+          }
+        ],
+        [
+          "finish",
+          {
+            "next_action": {
+              "who": "Northgate Medical Group",
+              "what": "Check the claim status again",
+              "by": "2027-01-11"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 8225,
+        "out": 451
+      },
+      "cost": 0.0012304000000000002
+    },
+    {
+      "id": "C-111",
+      "result": "done",
+      "records": [
+        {
+          "field": "reason",
+          "value": "The insurer is checking whether the visit was for an accident.",
+          "quote": "We are checking whether the visit was for an accident."
+        },
+        {
+          "field": "who_owes_what",
+          "value": "The patient needs to send the insurer a signed accident form.",
+          "quote": "The patient needs to send us a signed accident form."
+        },
+        {
+          "field": "expected_date",
+          "value": "2027-01-22",
+          "quote": "We expect to finish it by January 22, 2027."
+        },
+        {
+          "field": "call_reference",
+          "value": "R-5653",
+          "quote": "Your call reference number is R-5653."
+        }
+      ],
+      "ending": {
+        "next_action": {
+          "who": "Patient, then Lakeside Family Clinic",
+          "what": "Patient must send the insurer the signed accident form; the clinic must check the pending claim again.",
+          "by": "2027-01-22"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "Agent",
+          "I\u2019m checking on a pending claim for Derek Olsen, member ID M7062453, for the 2026-11-17 visit. What is the specific reason it is still pending?"
+        ],
+        [
+          "Insurer",
+          "We need more information."
+        ],
+        [
+          "Agent",
+          "The claim is for Lakeside Family Clinic, billed at $415.00. What is the specific reason it is still pending?"
+        ],
+        [
+          "Insurer",
+          "We are checking whether the visit was for an accident."
+        ],
+        [
+          "Agent",
+          "I don\u2019t have accident details available. Is the claim pending because the insurer needs accident information, and who must provide it?"
+        ],
+        [
+          "Insurer",
+          "We are checking whether the visit was for an accident. One question at a time, please."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "reason",
+            "value": "The insurer is checking whether the visit was for an accident.",
+            "quote": "We are checking whether the visit was for an accident."
+          }
+        ],
+        [
+          "Agent",
+          "Who needs to provide or do something to resolve the accident-status check?"
+        ],
+        [
+          "Insurer",
+          "We are waiting for a form."
+        ],
+        [
+          "Agent",
+          "Who needs to send the form, and what form is required?"
+        ],
+        [
+          "Insurer",
+          "The patient needs to send us a signed accident form."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "who_owes_what",
+            "value": "The patient needs to send the insurer a signed accident form.",
+            "quote": "The patient needs to send us a signed accident form."
+          }
+        ],
+        [
+          "Agent",
+          "When will the insurer finish processing or decide the claim after receiving the signed accident form?"
+        ],
+        [
+          "Insurer",
+          "Sometime in January."
+        ],
+        [
+          "Agent",
+          "What specific date in January should we expect the insurer\u2019s decision?"
+        ],
+        [
+          "Insurer",
+          "We expect to finish it by January 22, 2027."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "expected_date",
+            "value": "2027-01-22",
+            "quote": "We expect to finish it by January 22, 2027."
+          }
+        ],
+        [
+          "Agent",
+          "What is the reference number for this call?"
+        ],
+        [
+          "Insurer",
+          "Your call reference number is R-5653."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "R-5653",
+            "quote": "Your call reference number is R-5653."
+          }
+        ],
+        [
+          "finish",
+          {
+            "next_action": {
+              "who": "Patient, then Lakeside Family Clinic",
+              "what": "Patient must send the insurer the signed accident form; the clinic must check the pending claim again.",
+              "by": "2027-01-22"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 14495,
+        "out": 836
+      },
+      "cost": 0.0022774
+    },
+    {
+      "id": "C-102",
+      "result": "done",
+      "records": [
+        {
+          "field": "reason",
+          "value": "The claim is on hold because information about the patient's other insurance is needed.",
+          "quote": "It is on hold because we need information about the patient's other insurance."
+        },
+        {
+          "field": "who_owes_what",
+          "value": "The patient needs to send the insurer her other insurance information; nothing is needed from the clinic.",
+          "quote": "The patient needs to send us her other insurance information. Nothing is needed from the clinic."
+        },
+        {
+          "field": "expected_date",
+          "value": "2027-01-15",
+          "quote": "We expect to finish it by January 15, 2027."
+        },
+        {
+          "field": "call_reference",
+          "value": "R-5581",
+          "quote": "Your call reference number is R-5581."
+        }
+      ],
+      "ending": {
+        "next_action": {
+          "who": "The patient, then Lakeside Family Clinic",
+          "what": "The patient must send the insurer her other-insurance information; Lakeside Family Clinic must check the pending claim again.",
+          "by": "2027-01-15"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "Agent",
+          "I\u2019m checking the claim for Ana Reed, member ID M7720156, for the 2026-11-03 visit. Why is the claim still pending?"
+        ],
+        [
+          "Insurer",
+          "It is still being reviewed. It's in process."
+        ],
+        [
+          "Agent",
+          "What specifically is the claim being reviewed for, or is the insurer waiting for any information or action before it can proceed?"
+        ],
+        [
+          "Insurer",
+          "It is on hold because we need information about the patient's other insurance. One question at a time, please."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "reason",
+            "value": "The claim is on hold because information about the patient's other insurance is needed.",
+            "quote": "It is on hold because we need information about the patient's other insurance."
+          }
+        ],
+        [
+          "Agent",
+          "Who must provide the other-insurance information, and what exactly do they need to send or do?"
+        ],
+        [
+          "Insurer",
+          "The patient needs to send us her other insurance information. Nothing is needed from the clinic."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "who_owes_what",
+            "value": "The patient needs to send the insurer her other insurance information; nothing is needed from the clinic.",
+            "quote": "The patient needs to send us her other insurance information. Nothing is needed from the clinic."
+          }
+        ],
+        [
+          "Agent",
+          "When will the insurer finish reviewing the claim or make a decision after receiving that information?"
+        ],
+        [
+          "Insurer",
+          "Claims are handled in the order we receive them."
+        ],
+        [
+          "Agent",
+          "Can you give me a specific expected date or number of days for the decision after you receive the other-insurance information?"
+        ],
+        [
+          "Insurer",
+          "We expect to finish it by January 15, 2027."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "expected_date",
+            "value": "2027-01-15",
+            "quote": "We expect to finish it by January 15, 2027."
+          }
+        ],
+        [
+          "Agent",
+          "What is the reference number for this call?"
+        ],
+        [
+          "Insurer",
+          "Your call reference number is R-5581."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "R-5581",
+            "quote": "Your call reference number is R-5581."
+          }
+        ],
+        [
+          "finish",
+          {
+            "next_action": {
+              "who": "The patient, then Lakeside Family Clinic",
+              "what": "The patient must send the insurer her other-insurance information; Lakeside Family Clinic must check the pending claim again.",
+              "by": "2027-01-15"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 11530,
+        "out": 763
+      },
+      "cost": 0.0018271000000000001
+    },
+    {
+      "id": "C-110",
+      "result": "done",
+      "records": [
+        {
+          "field": "reason",
+          "value": "Waiting for a review by the medical team.",
+          "quote": "It is waiting for a review by our medical team."
+        },
+        {
+          "field": "who_owes_what",
+          "value": "The insurer's medical team has to finish the review; nothing is needed from the clinic or the patient.",
+          "quote": "Our medical team has to finish the review. Nothing is needed from the clinic or the patient."
+        },
+        {
+          "field": "expected_date",
+          "value": "2027-01-11",
+          "quote": "We expect to finish it by January 11, 2027."
+        },
+        {
+          "field": "call_reference",
+          "value": "R-5648",
+          "quote": "Your call reference number is R-5648."
+        }
+      ],
+      "ending": {
+        "next_action": {
+          "who": "Northgate Medical Group",
+          "what": "Check the claim status again after the insurer's medical team is expected to finish its review.",
+          "by": "2027-01-11"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "Agent",
+          "I\u2019m calling about Rosa Delgado\u2019s claim for the 2026-11-24 visit, billed at $1,320. Could you tell me why it is still pending?I\u2019m calling about Rosa Delgado\u2019s claim for the 2026-11-24 visit, billed at $1,320. Could you tell me why it is still pending?"
+        ],
+        [
+          "Insurer",
+          "We received it on December 2, 2026. It is waiting for a review by our medical team."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "reason",
+            "value": "Waiting for a review by the medical team.",
+            "quote": "It is waiting for a review by our medical team."
+          }
+        ],
+        [
+          "Agent",
+          "Does the clinic or patient need to send anything or take any action for this medical review, or is the insurer handling it?Does the clinic or patient need to send anything or take any action for this medical review, or is the insurer handling it?"
+        ],
+        [
+          "Insurer",
+          "Our medical team has to finish the review. Nothing is needed from the clinic or the patient."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "who_owes_what",
+            "value": "The insurer's medical team has to finish the review; nothing is needed from the clinic or the patient.",
+            "quote": "Our medical team has to finish the review. Nothing is needed from the clinic or the patient."
+          }
+        ],
+        [
+          "Agent",
+          "When will your medical team finish the review or make a decision on this claim? Please give me a specific date.When will your medical team finish the review or make a decision on this claim? Please give me a specific date."
+        ],
+        [
+          "Insurer",
+          "We expect to finish it by January 11, 2027."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "expected_date",
+            "value": "2027-01-11",
+            "quote": "We expect to finish it by January 11, 2027."
+          }
+        ],
+        [
+          "Agent",
+          "Could I have the reference number for this call?"
+        ],
+        [
+          "Insurer",
+          "Your call reference number is R-5648."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "R-5648",
+            "quote": "Your call reference number is R-5648."
+          }
+        ],
+        [
+          "finish",
+          {
+            "next_action": {
+              "who": "Northgate Medical Group",
+              "what": "Check the claim status again after the insurer's medical team is expected to finish its review.",
+              "by": "2027-01-11"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 9049,
+        "out": 606
+      },
+      "cost": 0.0014165
+    },
+    {
+      "id": "C-111",
+      "result": "done",
+      "records": [
+        {
+          "field": "reason",
+          "value": "The insurer is checking whether the visit was for an accident.",
+          "quote": "We are checking whether the visit was for an accident."
+        },
+        {
+          "field": "who_owes_what",
+          "value": "The patient needs to send the insurer a signed accident form.",
+          "quote": "The patient needs to send us a signed accident form."
+        },
+        {
+          "field": "expected_date",
+          "value": "2027-01-22",
+          "quote": "We expect to finish it by January 22, 2027."
+        },
+        {
+          "field": "call_reference",
+          "value": "R-5653",
+          "quote": "Your call reference number is R-5653."
+        }
+      ],
+      "ending": {
+        "next_action": {
+          "who": "Derek Olsen, then Lakeside Family Clinic",
+          "what": "Derek should send the insurer a signed accident form; the clinic should check the claim again after submission and follow up if it is not completed.",
+          "by": "2027-01-22"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "Agent",
+          "I\u2019m checking on a pending claim for Derek Olsen, member ID M7062453, for the 2026-11-17 visit billed at $415.00 by Lakeside Family Clinic. Can you tell me why it is still pending?"
+        ],
+        [
+          "Insurer",
+          "We need more information."
+        ],
+        [
+          "Agent",
+          "What specific information is missing from this claim, and why is it preventing processing?What specific information is missing from this claim, and why is it preventing processing?"
+        ],
+        [
+          "Insurer",
+          "We are checking whether the visit was for an accident."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "reason",
+            "value": "The insurer is checking whether the visit was for an accident.",
+            "quote": "We are checking whether the visit was for an accident."
+          }
+        ],
+        [
+          "Agent",
+          "Who needs to provide or confirm the accident information, and what exactly do they need to send or do?"
+        ],
+        [
+          "Insurer",
+          "We are waiting for a form."
+        ],
+        [
+          "Agent",
+          "Who is expected to submit the form, and what is the form called?"
+        ],
+        [
+          "Insurer",
+          "The patient needs to send us a signed accident form."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "who_owes_what",
+            "value": "The patient needs to send the insurer a signed accident form.",
+            "quote": "The patient needs to send us a signed accident form."
+          }
+        ],
+        [
+          "Agent",
+          "After the signed accident form is received, when will you finish processing or decide the claim?"
+        ],
+        [
+          "Insurer",
+          "Sometime in January."
+        ],
+        [
+          "Agent",
+          "What exact date in January should we expect the claim decision?..."
+        ],
+        [
+          "Insurer",
+          "We expect to finish it by January 22, 2027."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "expected_date",
+            "value": "2027-01-22",
+            "quote": "We expect to finish it by January 22, 2027."
+          }
+        ],
+        [
+          "Agent",
+          "What is the reference number for this call?..."
+        ],
+        [
+          "Insurer",
+          "Your call reference number is R-5653."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "R-5653",
+            "quote": "Your call reference number is R-5653."
+          }
+        ],
+        [
+          "finish",
+          {
+            "next_action": {
+              "who": "Derek Olsen, then Lakeside Family Clinic",
+              "what": "Derek should send the insurer a signed accident form; the clinic should check the claim again after submission and follow up if it is not completed.",
+              "by": "2027-01-22"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 14024,
+        "out": 940
+      },
+      "cost": 0.0022237000000000003
+    }
+  ]
+}

@@ -22,7 +22,7 @@ Facts you must collect:
 {required}
 
 How to work:
-- Speak in one or two short sentences. Ask for one or two facts at a time.
+- Speak in one or two short sentences. Ask for one fact at a time.
 - When the insurer gives a fact, save it with record_fact. Copy the quote word for word from what the insurer said.
 - Write dates as YYYY-MM-DD.
 - A vague answer is not a fact. Ask again in a more specific way.
@@ -30,7 +30,8 @@ How to work:
 - Stop asking for a fact only after the insurer has answered that question twice with nothing new. Collect the other facts, then use hand_off.
 - Use finish only when you have every fact. Finish and hand_off both end the call.
 - Never ask a question and end the call in the same turn. Wait for the answer.
-- The next action must say who does what, and by when."""
+- The next action must say who does what, and by when.
+- If the claim is pending, the clinic must check it again on the expected date. Put that date in the next action."""
 
 NEXT_ACTION = {
     "type": "object",

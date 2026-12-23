@@ -10,7 +10,7 @@ from collections import Counter
 
 import yaml
 
-from check import dates_in, plain
+from check import dates_in, numbers_in, plain
 
 
 def fact_is_right(value, truth, must_say, visit_date=None):
@@ -20,8 +20,7 @@ def fact_is_right(value, truth, must_say, visit_date=None):
     if dates_in(truth):
         # The visit date may be mentioned too, like "90 days from the visit".
         return [date for date in dates_in(value) if date != visit_date] == dates_in(truth)
-    numbers = lambda text: set(re.findall(r"\d+", text)) - {"00"}  # $920 and $920.00 are the same
-    return numbers(value) == numbers(truth)
+    return set(numbers_in(value)) == set(numbers_in(truth))
 
 
 def mark_call(call, claim):
