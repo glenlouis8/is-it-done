@@ -6,6 +6,7 @@ It is only given what a clinic worker would know. It never gets the answer key.
 import json
 
 from bot import TOPICS
+from check import check_dates, check_fact, check_finish, dates_in
 
 AGENT_MODEL = "gpt-6.2-sol"
 MAX_STEPS = 40  # safety stop, so a stuck call can't run forever
@@ -77,8 +78,11 @@ def make_tools(required):
     ]
 
 
-def make_call(client, ask, greeting, call_date, kind, agent_knows, required):
-    """Run one whole call. `ask` sends a sentence to the insurer and returns the reply."""
+def make_call(client, ask, greeting, call_date, kind, agent_knows, required, use_check):
+    """Run one whole call. `ask` sends a sentence to the insurer and returns the reply.
+
+    use_check turns the done check on or off. Nothing else changes between the two.
+    """
     instructions = INSTRUCTIONS.format(
         call_date=call_date,
         agent_knows="\n".join(f"- {name}: {value}" for name, value in agent_knows.items()),
@@ -115,13 +119,25 @@ def make_call(client, ask, greeting, call_date, kind, agent_knows, required):
                 continue
             args = json.loads(item.arguments)
             call["transcript"].append([item.name, args])
-            if item.name == "record_fact":
+            answer = "saved"
+            problem = None
+            insurer_lines = [said for who, said in call["transcript"] if who == "Insurer"]
+            if use_check and item.name == "record_fact":
+                problem = check_fact(args, insurer_lines)
+            if use_check and item.name == "finish":
+                known_dates = dates_in(" | ".join(str(value) for value in agent_knows.values()))
+                problem = check_finish(required, call["records"]) or check_dates(call["records"], insurer_lines, known_dates)
+
+            if problem:
+                answer = problem
+                call["transcript"].append(["blocked", problem])
+            elif item.name == "record_fact":
                 call["records"].append(args)
             else:
                 call["result"] = "done" if item.name == "finish" else "handoff"
                 call["ending"] = args
                 return call
-            history.append({"type": "function_call_output", "call_id": item.call_id, "output": "saved"})
+            history.append({"type": "function_call_output", "call_id": item.call_id, "output": answer})
 
         if response.output_text:
             reply, _topics = ask(response.output_text)

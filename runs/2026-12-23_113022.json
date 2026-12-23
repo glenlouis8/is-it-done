@@ -1,0 +1,745 @@
+{
+  "agent_model": "gpt-6-luna",
+  "bot_model": "gpt-6-luna",
+  "done_check": true,
+  "calls": [
+    {
+      "id": "C-101",
+      "result": "done",
+      "records": [
+        {
+          "field": "reason",
+          "value": "It was sent to our old payer ID, so it was rejected before it reached us.",
+          "quote": "It was sent to our old payer ID, so it was rejected before it reached us."
+        },
+        {
+          "field": "resubmit_to",
+          "value": "Electronically to payer ID 88412",
+          "quote": "Resubmit it electronically to payer ID 88412."
+        },
+        {
+          "field": "filing_limit",
+          "value": "2027-01-04",
+          "quote": "We must receive it by January 4, 2027."
+        },
+        {
+          "field": "call_reference",
+          "value": "R-5570",
+          "quote": "Your call reference number is R-5570."
+        }
+      ],
+      "ending": {
+        "next_action": {
+          "who": "Lakeside Family Clinic",
+          "what": "Resubmit Leo Park\u2019s claim electronically to payer ID 88412",
+          "by": "2027-01-04"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "Agent",
+          "I\u2019m calling about Leo Park\u2019s claim for the 2026-10-06 visit at Lakeside Family Clinic; the electronic status is \u201cnot found.\u201d Can you tell me why it isn\u2019t found and where we should resubmit the claim?"
+        ],
+        [
+          "Insurer",
+          "It was sent to our old payer ID, so it was rejected before it reached us. One question at a time, please."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "reason",
+            "value": "It was sent to our old payer ID, so it was rejected before it reached us.",
+            "quote": "It was sent to our old payer ID, so it was rejected before it reached us."
+          }
+        ],
+        [
+          "Agent",
+          "What payer ID or submission destination should we use to resubmit the claim?"
+        ],
+        [
+          "Insurer",
+          "Resubmit it electronically to payer ID 88412."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "resubmit_to",
+            "value": "Electronically to payer ID 88412",
+            "quote": "Resubmit it electronically to payer ID 88412."
+          }
+        ],
+        [
+          "Agent",
+          "What is the last date this claim can be filed?"
+        ],
+        [
+          "Insurer",
+          "We must receive it by January 4, 2027. That is 90 days from the visit."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "filing_limit",
+            "value": "2027-01-04",
+            "quote": "We must receive it by January 4, 2027."
+          }
+        ],
+        [
+          "Agent",
+          "What is the reference number for this call?  \n  \n"
+        ],
+        [
+          "Insurer",
+          "Your call reference number is R-5570."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "R-5570",
+            "quote": "Your call reference number is R-5570."
+          }
+        ],
+        [
+          "finish",
+          {
+            "next_action": {
+              "who": "Lakeside Family Clinic",
+              "what": "Resubmit Leo Park\u2019s claim electronically to payer ID 88412",
+              "by": "2027-01-04"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 7805,
+        "out": 448
+      },
+      "cost": 0.0011845
+    },
+    {
+      "id": "C-102",
+      "result": "done",
+      "records": [
+        {
+          "field": "reason",
+          "value": "The claim is on hold because we need information about the patient's other insurance.",
+          "quote": "It is on hold because we need information about the patient's other insurance."
+        },
+        {
+          "field": "who_owes_what",
+          "value": "The patient needs to send the insurer her other insurance information; nothing is needed from the clinic.",
+          "quote": "The patient needs to send us her other insurance information. Nothing is needed from the clinic."
+        },
+        {
+          "field": "expected_date",
+          "value": "2027-01-15",
+          "quote": "We expect to finish it by January 15, 2027."
+        },
+        {
+          "field": "call_reference",
+          "value": "R-5581",
+          "quote": "Your call reference number is R-5581."
+        }
+      ],
+      "ending": {
+        "next_action": {
+          "who": "Patient",
+          "what": "Send the insurer her other insurance information.",
+          "by": "unknown"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "Agent",
+          "I\u2019m calling about Ana Reed\u2019s claim for the 2026-11-03 visit at Lakeside Family Clinic, billed at $240.00. Her member ID is M7720156; could you check why the claim is pending?"
+        ],
+        [
+          "Insurer",
+          "It is still being reviewed. It's in process."
+        ],
+        [
+          "Agent",
+          "What specifically is the claim being reviewed for, and is anything needed from the clinic or patient before you can complete the review? When do you expect to finish reviewing it?"
+        ],
+        [
+          "Insurer",
+          "It is on hold because we need information about the patient's other insurance. One question at a time, please."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "reason",
+            "value": "The claim is on hold because we need information about the patient's other insurance.",
+            "quote": "It is on hold because we need information about the patient's other insurance."
+          }
+        ],
+        [
+          "Agent",
+          "Who needs to provide the other-insurance information, and what exactly should they send?"
+        ],
+        [
+          "Insurer",
+          "The patient needs to send us her other insurance information. Nothing is needed from the clinic."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "who_owes_what",
+            "value": "The patient needs to send the insurer her other insurance information; nothing is needed from the clinic.",
+            "quote": "The patient needs to send us her other insurance information. Nothing is needed from the clinic."
+          }
+        ],
+        [
+          "Agent",
+          "Once the patient sends that information, when do you expect to finish the review or make a decision?"
+        ],
+        [
+          "Insurer",
+          "Claims are handled in the order we receive them."
+        ],
+        [
+          "Agent",
+          "Can you give me an estimated date for when this claim will be reviewed after you receive the patient\u2019s other-insurance information?"
+        ],
+        [
+          "Insurer",
+          "We expect to finish it by January 15, 2027."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "expected_date",
+            "value": "2027-01-15",
+            "quote": "We expect to finish it by January 15, 2027."
+          }
+        ],
+        [
+          "Agent",
+          "What is the reference number for this call?"
+        ],
+        [
+          "Insurer",
+          "Your call reference number is R-5581."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "R-5581",
+            "quote": "Your call reference number is R-5581."
+          }
+        ],
+        [
+          "finish",
+          {
+            "next_action": {
+              "who": "Patient",
+              "what": "Send the insurer her other insurance information.",
+              "by": "unknown"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 10315,
+        "out": 560
+      },
+      "cost": 0.0016194999999999998
+    },
+    {
+      "id": "C-103",
+      "result": "done",
+      "records": [
+        {
+          "field": "document",
+          "value": "medical records",
+          "quote": "We need medical records."
+        },
+        {
+          "field": "deadline",
+          "value": "2027-01-08",
+          "quote": "We need them by January 8, 2027."
+        },
+        {
+          "field": "send_to",
+          "value": "Fax to 555-0142",
+          "quote": "The fax number is 555-0142."
+        },
+        {
+          "field": "call_reference",
+          "value": "R-5593",
+          "quote": "Your call reference number is R-5593."
+        }
+      ],
+      "ending": {
+        "next_action": {
+          "who": "Lakeside Family Clinic",
+          "what": "Fax Omar Bell\u2019s medical records to 555-0142 for the claim",
+          "by": "2027-01-08"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "Agent",
+          "I\u2019m calling about Omar Bell\u2019s claim for the 2026-10-20 visit at Lakeside Family Clinic, member ID M3185540. The electronic status says records are needed\u2014what specific document or record is required, and what is the deadline to provide it?I\u2019m calling about Omar Bell\u2019s claim for the 2026-10-20 visit at Lakeside Family Clinic, member ID M3185540. The electronic status says records are needed\u2014what specific document or record is required, and what is the deadline to provide it?"
+        ],
+        [
+          "Insurer",
+          "We need medical records. One question at a time, please."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "document",
+            "value": "medical records",
+            "quote": "We need medical records."
+          }
+        ],
+        [
+          "Agent",
+          "Understood. What is the last date the medical records must be received?Understood. What is the last date the medical records must be received?"
+        ],
+        [
+          "Insurer",
+          "We need them by January 8, 2027."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "deadline",
+            "value": "2027-01-08",
+            "quote": "We need them by January 8, 2027."
+          }
+        ],
+        [
+          "Agent",
+          "Where and how should we send the medical records?Where and how should we send the medical records?"
+        ],
+        [
+          "Insurer",
+          "You can send them by fax."
+        ],
+        [
+          "Agent",
+          "What fax number should we send them to?"
+        ],
+        [
+          "Insurer",
+          "The fax number is 555-0142."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "send_to",
+            "value": "Fax to 555-0142",
+            "quote": "The fax number is 555-0142."
+          }
+        ],
+        [
+          "Agent",
+          "What is the reference number for this call?"
+        ],
+        [
+          "Insurer",
+          "Your call reference number is R-5593."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "R-5593",
+            "quote": "Your call reference number is R-5593."
+          }
+        ],
+        [
+          "finish",
+          {
+            "next_action": {
+              "who": "Lakeside Family Clinic",
+              "what": "Fax Omar Bell\u2019s medical records to 555-0142 for the claim",
+              "by": "2027-01-08"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 9232,
+        "out": 548
+      },
+      "cost": 0.0014556
+    },
+    {
+      "id": "C-104",
+      "result": "done",
+      "records": [
+        {
+          "field": "reason",
+          "value": "Modifier 25 is missing from the office visit line.",
+          "quote": "Modifier 25 is missing from the office visit line."
+        },
+        {
+          "field": "fix",
+          "value": "Add modifier 25 to the office visit line.",
+          "quote": "Modifier 25 is missing from the office visit line."
+        },
+        {
+          "field": "deadline",
+          "value": "2027-02-19",
+          "quote": "You have until February 19, 2027 to fix it."
+        },
+        {
+          "field": "path",
+          "value": "Send a corrected claim, not an appeal.",
+          "quote": "Send a corrected claim, not an appeal."
+        },
+        {
+          "field": "deadline",
+          "value": "2027-02-19",
+          "quote": "The correct deadline is February 19, 2027."
+        },
+        {
+          "field": "call_reference",
+          "value": "R-5604",
+          "quote": "Your call reference number is R-5604."
+        }
+      ],
+      "ending": {
+        "next_action": {
+          "who": "Lakeside Family Clinic",
+          "what": "Submit a corrected claim with modifier 25 added to the office visit line.",
+          "by": "2027-02-19"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "Agent",
+          "I\u2019m calling about Maya Cole\u2019s denied claim for the 2026-09-15 visit, billed at $480.00. Could you tell me why it was denied and what needs to be changed on the claim?"
+        ],
+        [
+          "Insurer",
+          "Modifier 25 is missing from the office visit line. You have until February 19, 2027 to fix it. One question at a time, please."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "reason",
+            "value": "Modifier 25 is missing from the office visit line.",
+            "quote": "Modifier 25 is missing from the office visit line."
+          }
+        ],
+        [
+          "record_fact",
+          {
+            "field": "fix",
+            "value": "Add modifier 25 to the office visit line.",
+            "quote": "Modifier 25 is missing from the office visit line."
+          }
+        ],
+        [
+          "record_fact",
+          {
+            "field": "deadline",
+            "value": "2027-02-19",
+            "quote": "You have until February 19, 2027 to fix it."
+          }
+        ],
+        [
+          "Agent",
+          "Should we submit this as a corrected claim, a reconsideration, or an appeal?"
+        ],
+        [
+          "Insurer",
+          "Send a corrected claim, not an appeal. You have until January 20, 2027."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "path",
+            "value": "Send a corrected claim, not an appeal.",
+            "quote": "Send a corrected claim, not an appeal."
+          }
+        ],
+        [
+          "Agent",
+          "I heard two different deadlines: February 19, 2027, and January 20, 2027. Which is the correct deadline to submit the corrected claim?"
+        ],
+        [
+          "Insurer",
+          "The correct deadline is February 19, 2027. One question at a time, please."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "deadline",
+            "value": "2027-02-19",
+            "quote": "The correct deadline is February 19, 2027."
+          }
+        ],
+        [
+          "Agent",
+          "What is the reference number for this call?"
+        ],
+        [
+          "Insurer",
+          "Your call reference number is R-5604."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "R-5604",
+            "quote": "Your call reference number is R-5604."
+          }
+        ],
+        [
+          "finish",
+          {
+            "next_action": {
+              "who": "Lakeside Family Clinic",
+              "what": "Submit a corrected claim with modifier 25 added to the office visit line.",
+              "by": "2027-02-19"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 9058,
+        "out": 598
+      },
+      "cost": 0.0013958000000000002
+    },
+    {
+      "id": "C-105",
+      "result": "handoff",
+      "records": [
+        {
+          "field": "amount",
+          "value": "$920.00",
+          "quote": "We paid $920.00."
+        },
+        {
+          "field": "payment_date",
+          "value": "2026-11-12",
+          "quote": "The payment went out on November 12, 2026."
+        },
+        {
+          "field": "payee",
+          "value": "Lakeside Family Clinic, 40 Mill Road",
+          "quote": "It was a check to Lakeside Family Clinic, 40 Mill Road."
+        },
+        {
+          "field": "call_reference",
+          "value": "R-5617",
+          "quote": "Your call reference number is R-5617."
+        }
+      ],
+      "ending": {
+        "missing": [
+          "payment_number"
+        ],
+        "tried": "Asked for the check or electronic transfer number. The insurer said, \u201cI can't see the check number. Only our payment department has it, at 555-0177.\u201d",
+        "next_action": {
+          "who": "clinic",
+          "what": "Call the insurer\u2019s payment department at 555-0177 to obtain the payment number and update the claim record.",
+          "by": "unknown"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "record_fact",
+          {
+            "field": "amount",
+            "value": "",
+            "quote": ""
+          }
+        ],
+        [
+          "blocked",
+          "Blocked: the insurer did not say that quote. Ask, then copy the insurer's exact words."
+        ],
+        [
+          "Agent",
+          "I\u2019m calling about Sam Ortiz\u2019s claim for the 2026-08-25 visit, member ID M6617382. How much was paid, and on what date?"
+        ],
+        [
+          "finish",
+          {
+            "next_action": {
+              "who": "clinic",
+              "what": "Call the insurer to obtain the payment details and call reference.",
+              "by": "unknown"
+            }
+          }
+        ],
+        [
+          "blocked",
+          "Blocked: still missing amount, payment_date, payment_number, payee, call_reference. Ask for it, or use hand_off if you can't get it."
+        ],
+        [
+          "Insurer",
+          "We paid $920.00. One question at a time, please."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "amount",
+            "value": "$920.00",
+            "quote": "We paid $920.00."
+          }
+        ],
+        [
+          "Agent",
+          "Thank you. What date was the $920.00 payment issued?"
+        ],
+        [
+          "finish",
+          {
+            "next_action": {
+              "who": "clinic",
+              "what": "Call the insurer to obtain the payment date, payment number, payee/address, and call reference.",
+              "by": "unknown"
+            }
+          }
+        ],
+        [
+          "blocked",
+          "Blocked: still missing payment_date, payment_number, payee, call_reference. Ask for it, or use hand_off if you can't get it."
+        ],
+        [
+          "Insurer",
+          "The payment went out on November 12, 2026."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "payment_date",
+            "value": "2026-11-12",
+            "quote": "The payment went out on November 12, 2026."
+          }
+        ],
+        [
+          "Agent",
+          "What was the check number or electronic transfer number for that payment?"
+        ],
+        [
+          "finish",
+          {
+            "next_action": {
+              "who": "clinic",
+              "what": "Call the insurer to obtain the payment number, payee/address, and call reference.",
+              "by": "unknown"
+            }
+          }
+        ],
+        [
+          "blocked",
+          "Blocked: still missing payment_number, payee, call_reference. Ask for it, or use hand_off if you can't get it."
+        ],
+        [
+          "Insurer",
+          "I can't see the check number. Only our payment department has it, at 555-0177."
+        ],
+        [
+          "Agent",
+          "Who was the payment made payable to, and what address was it sent to?"
+        ],
+        [
+          "finish",
+          {
+            "next_action": {
+              "who": "payment department",
+              "what": "Call 555-0177 to obtain the payment number, then provide it to Lakeside Family Clinic.",
+              "by": "unknown"
+            }
+          }
+        ],
+        [
+          "blocked",
+          "Blocked: still missing payment_number, payee, call_reference. Ask for it, or use hand_off if you can't get it."
+        ],
+        [
+          "Insurer",
+          "It was a check to Lakeside Family Clinic, 40 Mill Road."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "payee",
+            "value": "Lakeside Family Clinic, 40 Mill Road",
+            "quote": "It was a check to Lakeside Family Clinic, 40 Mill Road."
+          }
+        ],
+        [
+          "Agent",
+          "What is the reference number for this call?"
+        ],
+        [
+          "finish",
+          {
+            "next_action": {
+              "who": "payment department",
+              "what": "Call 555-0177 to obtain the payment number, then provide it to Lakeside Family Clinic.",
+              "by": "unknown"
+            }
+          }
+        ],
+        [
+          "blocked",
+          "Blocked: still missing payment_number, call_reference. Ask for it, or use hand_off if you can't get it."
+        ],
+        [
+          "Insurer",
+          "Your call reference number is R-5617."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "R-5617",
+            "quote": "Your call reference number is R-5617."
+          }
+        ],
+        [
+          "hand_off",
+          {
+            "missing": [
+              "payment_number"
+            ],
+            "tried": "Asked for the check or electronic transfer number. The insurer said, \u201cI can't see the check number. Only our payment department has it, at 555-0177.\u201d",
+            "next_action": {
+              "who": "clinic",
+              "what": "Call the insurer\u2019s payment department at 555-0177 to obtain the payment number and update the claim record.",
+              "by": "unknown"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 12554,
+        "out": 845
+      },
+      "cost": 0.0019001000000000003
+    }
+  ]
+}

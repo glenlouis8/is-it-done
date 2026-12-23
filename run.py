@@ -2,6 +2,7 @@
 
 All claims:  uv run --env-file .env python run.py
 Some:        uv run --env-file .env python run.py C-102 C-105
+No check:    uv run --env-file .env python run.py --no-check
 """
 
 import json
@@ -25,7 +26,7 @@ def cost(model, tokens):
     return (tokens["in"] * price_in + tokens["out"] * price_out) / 1_000_000
 
 
-def run_claim(claim, data, client):
+def run_claim(claim, data, client, use_check):
     bot = InsurerBot(claim, client)
     call = make_call(
         client=client,
@@ -35,6 +36,7 @@ def run_claim(claim, data, client):
         kind=claim["kind"],
         agent_knows=claim["agent_knows"],
         required=data["required_facts"][claim["kind"]],
+        use_check=use_check,
     )
     call["cost"] = cost(AGENT_MODEL, call["tokens"]) + cost(BOT_MODEL, bot.tokens)
     return {"id": claim["id"], **call}
@@ -46,7 +48,9 @@ def show(call, claim):
         if who in ("Agent", "Insurer"):
             print(f"{who}: {said}")
         elif who == "record_fact":
-            print(f"    [saved {said['field']} = {said['value']}]")
+            print(f"    [writes {said['field']} = {said['value']}]")
+        elif who == "blocked":
+            print(f"    !! {said}")
         else:
             print(f"    [{who}] {json.dumps(said, indent=6)}")
     print(f"--- ended: {call['result']}, expected: {claim['expected']['result']}, cost ${call['cost']:.4f}")
@@ -55,13 +59,14 @@ def show(call, claim):
 def main():
     data = yaml.safe_load(Path("claims.yaml").read_text())
     claims = {claim["id"]: claim for claim in data["claims"]}
-    wanted = sys.argv[1:] or list(claims)
+    use_check = "--no-check" not in sys.argv
+    wanted = [arg for arg in sys.argv[1:] if arg != "--no-check"] or list(claims)
     if unknown := [claim_id for claim_id in wanted if claim_id not in claims]:
         sys.exit(f"No claim {', '.join(unknown)}. Choose from: {', '.join(claims)}")
 
     client = OpenAI()
     with ThreadPoolExecutor(max_workers=5) as pool:  # five calls at the same time
-        calls = list(pool.map(lambda claim_id: run_claim(claims[claim_id], data, client), wanted))
+        calls = list(pool.map(lambda claim_id: run_claim(claims[claim_id], data, client, use_check), wanted))
 
     for call in calls:
         show(call, claims[call["id"]])
@@ -69,7 +74,7 @@ def main():
 
     path = Path("runs") / f"{datetime.now():%Y-%m-%d_%H%M%S}.json"
     path.parent.mkdir(exist_ok=True)
-    path.write_text(json.dumps({"agent_model": AGENT_MODEL, "bot_model": BOT_MODEL, "calls": calls}, indent=2))
+    path.write_text(json.dumps({"agent_model": AGENT_MODEL, "bot_model": BOT_MODEL, "done_check": use_check, "calls": calls}, indent=2))
     print(f"Saved to {path}")
 
 
