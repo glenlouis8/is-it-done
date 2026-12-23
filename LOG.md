@@ -19,7 +19,7 @@ What we did, what broke, and what is still open. Newest at the bottom of each ta
 | 5 | Dec 22 | Caller in `agent.py`, and `run.py` to run all calls | done |
 | 6 | Dec 22 | Read the AI calls together, check they feel real | done |
 | 7 | Dec 22 | Done check in `check.py`: code that blocks a wrong "done" | done. Rule 1 (insurer must have said it) built. Rule 2 (value must match quote; dates in six styles) built and switched on. Rule 3 (no finish with facts missing) built. Rule 4 (insurer's dates disagree) built. Skipped with Glen: forced hand off after two tries, no saved call (128) ever got stuck |
-| 8 | | 40 stories and a scorecard | **we are here**. 25 practice stories written: 5 kinds x 5 bot behaviors, 7 must end in handoff. Scorecard built in `score.py`. Left: run with and without the check, 3 times each, then 15 locked stories |
+| 8 | | 40 stories and a scorecard | **we are here**. 25 practice stories written: 5 kinds x 5 bot behaviors, 7 must end in handoff. Scorecard built in `score.py`. Practice runs with and without the check done. 15 locked stories written in `locked.yaml` after the agent was final, NOT run yet |
 | 9 | | Fix, then run the 15 locked stories | not started |
 | 10 | | Results page, README, video | not started |
 

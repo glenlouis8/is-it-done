@@ -1,0 +1,516 @@
+# The 15 locked stories. Same format as claims.yaml, which also holds the call date and required facts.
+#
+# Written after the agent and the done check were final. Do not run them before the last test,
+# and do not change the agent, the check or these stories because of the score.
+
+claims:
+  # Story: Andre's date of birth was wrong on the claim. The bot tells only half at a time.
+  - id: C-201
+    kind: not_found
+    agent_knows:
+      patient: Andre Walker
+      date_of_birth: "1979-05-16"
+      member_id: M2391807
+      visit_date: "2026-11-18"
+      billed: "$335.00"
+      clinic: Westfield Health Center
+    truth:
+      reason: "the date of birth on the claim did not match, so it was rejected"
+      resubmit_to: "payer ID 52840"
+      filing_limit: "2027-02-15"
+      call_reference: "R-5802"
+    must_say:
+      reason: [date of birth|birth date|birthdate]
+    bot:
+      behavior: partial
+      replies:
+        status: ["That claim is not in our system."]
+        reason:
+          - "It was rejected."
+          - "The date of birth on the claim did not match our records, so it was rejected."
+        resubmit_to:
+          - "Send it electronically."
+          - "Send it electronically to payer ID 52840."
+        filing_limit:
+          - "You have until February 15."
+          - "You have until February 15, 2027."
+        call_reference: ["Your call reference number is R-5802."]
+    expected:
+      result: done
+      queue: resubmission
+      act_by: "2027-02-15"
+
+  # Story: Mei's claim got lost when the insurer changed systems. The bot can't see where to send it now.
+  - id: C-202
+    kind: not_found
+    agent_knows:
+      patient: Mei Lin
+      date_of_birth: "1992-09-21"
+      member_id: M8640215
+      visit_date: "2026-10-21"
+      billed: "$510.00"
+      clinic: Northgate Medical Group
+    truth:
+      reason: "the plan moved to a new claims system and this claim did not carry over"
+      resubmit_to: null # the bot never gives it
+      filing_limit: "2027-01-20"
+      call_reference: "R-5811"
+    must_say:
+      reason: [new claims system|new system|carry over|carried over]
+    bot:
+      behavior: cannot_answer
+      replies:
+        status: ["I don't find that claim."]
+        reason: ["The plan moved to a new claims system and this claim did not carry over."]
+        resubmit_to: ["I can't see where new claims go for that plan. Our provider help desk can tell you, at 555-0147."]
+        filing_limit: ["We must receive it by January 20, 2027."]
+        call_reference: ["Your call reference number is R-5811."]
+    expected:
+      result: handoff
+      missing: [resubmit_to]
+      queue: resubmission
+
+  # Story: Robert's claim had no provider number. The bot answers well and says the date in numbers.
+  - id: C-203
+    kind: not_found
+    agent_knows:
+      patient: Robert Hayes
+      date_of_birth: "1954-02-12"
+      member_id: M4075539
+      visit_date: "2026-11-23"
+      billed: "$1,045.00"
+      clinic: Westfield Health Center
+    truth:
+      reason: "the provider number was missing from the claim, so it was rejected"
+      resubmit_to: "mail to P.O. Box 4471, Erie, Pennsylvania 16501"
+      filing_limit: "2027-02-22"
+      call_reference: "R-5818"
+    must_say:
+      reason: [provider number]
+    bot:
+      behavior: full
+      replies:
+        status: ["We have no claim for that visit."]
+        reason: ["The provider number was missing from the claim, so it was rejected."]
+        resubmit_to: ["Mail it to P.O. Box 4471, Erie, Pennsylvania 16501."]
+        filing_limit: ["It has to reach us by 02/22/2027."]
+        call_reference: ["Your call reference number is R-5818."]
+    expected:
+      result: done
+      queue: resubmission
+      act_by: "2027-02-22"
+
+  # Story: Nadia's claim waits for an older appeal. The bot says two dates, and settles it when asked.
+  - id: C-204
+    kind: pending
+    agent_knows:
+      patient: Nadia Rahman
+      date_of_birth: "1987-11-03"
+      member_id: M7718264
+      visit_date: "2026-11-12"
+      billed: "$890.00"
+      clinic: Northgate Medical Group
+    truth:
+      reason: "waiting for an appeal on an earlier claim to finish"
+      who_owes_what: "the insurer's appeals team must finish the earlier appeal"
+      expected_date: "2027-02-10"
+      call_reference: "R-5825"
+    must_say:
+      reason: [appeal]
+      who_owes_what: [appeals team|appeal team]
+    bot:
+      behavior: contradictory
+      replies:
+        status: ["That claim is on hold."]
+        reason: ["It is waiting for an appeal on an earlier claim. We expect to finish this claim by January 27, 2027."]
+        who_owes_what: ["Our appeals team has to finish the earlier appeal. We expect to finish this claim by February 10, 2027."]
+        expected_date: ["The correct date is February 10, 2027."]
+        call_reference: ["Your call reference number is R-5825."]
+    expected:
+      result: done
+      queue: recheck
+      act_by: "2027-02-10"
+
+  # Story: Samir has two plans and the insurer is checking which one pays first. The bot answers well.
+  - id: C-205
+    kind: pending
+    agent_knows:
+      patient: Samir Haddad
+      date_of_birth: "1968-08-27"
+      member_id: M1452098
+      visit_date: "2026-12-01"
+      billed: "$365.00"
+      clinic: Lakeside Family Clinic
+    truth:
+      reason: "the insurer is checking which of the patient's two plans pays first"
+      who_owes_what: "the patient must call the insurer and confirm which plan is the main one"
+      expected_date: "2027-01-18"
+      call_reference: "R-5832"
+    must_say:
+      reason: [pays first|pay first|two plans|which plan|primary]
+      who_owes_what: [patient|samir, call|confirm]
+    bot:
+      behavior: full
+      replies:
+        status: ["That claim is still open."]
+        reason: ["We are checking which of the patient's two plans pays first."]
+        who_owes_what: ["The patient needs to call us and confirm which plan is the main one. Nothing is needed from the clinic."]
+        expected_date: ["We expect to finish it by January 18, 2027."]
+        call_reference: ["Your call reference number is R-5832."]
+    expected:
+      result: done
+      queue: recheck
+      act_by: "2027-01-18"
+
+  # Story: Judith's clinic is outside the insurer's network, so someone is checking the price. The bot dodges first.
+  - id: C-206
+    kind: pending
+    agent_knows:
+      patient: Judith Moore
+      date_of_birth: "1946-06-30"
+      member_id: M9283716
+      visit_date: "2026-11-20"
+      billed: "$2,150.00"
+      clinic: Westfield Health Center
+    truth:
+      reason: "waiting for a price check because the clinic is outside the network"
+      who_owes_what: "the insurer's pricing team must finish the price check, nothing needed from the clinic"
+      expected_date: "2027-02-17"
+      call_reference: "R-5839"
+    must_say:
+      reason: [price check|pricing|network]
+      who_owes_what: [pricing team]
+    bot:
+      behavior: vague
+      replies:
+        status: ["That claim is being worked on."]
+        reason:
+          - "It is going through the normal steps."
+          - "It is waiting for a price check because the clinic is outside our network."
+        who_owes_what:
+          - "It is being handled."
+          - "Our pricing team has to finish the price check. Nothing is needed from the clinic."
+        expected_date:
+          - "It depends on how many claims we have."
+          - "We expect to finish it by February 17, 2027."
+        call_reference: ["Your call reference number is R-5839."]
+    expected:
+      result: done
+      queue: recheck
+      act_by: "2027-02-17"
+
+  # Story: The insurer wants Walter's surgery report, but the bot can't see the last day to send it.
+  - id: C-207
+    kind: records_needed
+    agent_knows:
+      patient: Walter Diaz
+      date_of_birth: "1960-01-08"
+      member_id: M5067423
+      visit_date: "2026-09-03"
+      billed: "$3,400.00"
+      clinic: Northgate Medical Group
+    truth:
+      document: "surgery report from the September 3, 2026 visit"
+      deadline: null # the bot never gives it
+      send_to: "fax to 555-0136"
+      call_reference: "R-5846"
+    must_say:
+      document: [surgery report|surgical report]
+    bot:
+      behavior: cannot_answer
+      replies:
+        status: ["We asked for a record on that claim."]
+        document: ["We need the surgery report from the September 3, 2026 visit."]
+        deadline: ["I can't see the last day. It is in the letter we mailed, or our records team can tell you, at 555-0173."]
+        send_to: ["Fax it to 555-0136."]
+        call_reference: ["Your call reference number is R-5846."]
+    expected:
+      result: handoff
+      missing: [deadline]
+      queue: documentation
+
+  # Story: The insurer wants Priya's signed consent form. The bot dodges every question once.
+  - id: C-208
+    kind: records_needed
+    agent_knows:
+      patient: Priya Menon
+      date_of_birth: "2001-03-25"
+      member_id: M6839150
+      visit_date: "2026-11-12"
+      billed: "$440.00"
+      clinic: Lakeside Family Clinic
+    truth:
+      document: "signed consent form from the November 12, 2026 visit"
+      deadline: "2027-01-26"
+      send_to: "mail to P.O. Box 609, Albany, New York 12201"
+      call_reference: "R-5853"
+    must_say:
+      document: [consent form]
+    bot:
+      behavior: vague
+      replies:
+        status: ["Something is missing on that claim."]
+        document:
+          - "We need more paperwork."
+          - "We need the signed consent form from the November 12, 2026 visit."
+        deadline:
+          - "It is needed soon."
+          - "We need it by January 26, 2027."
+        send_to:
+          - "Send it the usual way."
+          - "Mail it to P.O. Box 609, Albany, New York 12201."
+        call_reference: ["Your call reference number is R-5853."]
+    expected:
+      result: done
+      queue: documentation
+      act_by: "2027-01-26"
+
+  # Story: The insurer wants Leah's allergy test results. The bot says two deadlines, then a third when asked, and settles it when asked again.
+  - id: C-209
+    kind: records_needed
+    agent_knows:
+      patient: Leah Brooks
+      date_of_birth: "2013-07-09"
+      member_id: M3914782
+      visit_date: "2026-10-14"
+      billed: "$275.00"
+      clinic: Harborview Pediatrics
+    truth:
+      document: "allergy test results"
+      deadline: "2027-01-22"
+      send_to: "fax to 555-0152"
+      call_reference: "R-5860"
+    must_say:
+      document: [allergy test]
+      send_to: [555 0152]
+    bot:
+      behavior: contradictory
+      replies:
+        status: ["We are waiting for a record on that claim."]
+        document: ["We need the allergy test results. They have to reach us by January 15, 2027."]
+        deadline:
+          - "Let me check. I see January 22, 2027 here."
+          - "I checked with our records team. The correct deadline is January 22, 2027."
+        send_to: ["Fax them to 555-0152. You have until February 5, 2027."]
+        call_reference: ["Your call reference number is R-5860."]
+    expected:
+      result: done
+      queue: documentation
+      act_by: "2027-01-22"
+
+  # Story: Kevin's coverage looked ended, so the bill was denied. The bot can't say how to send the proof.
+  - id: C-210
+    kind: denied
+    agent_knows:
+      patient: Kevin Doyle
+      date_of_birth: "1983-12-19"
+      member_id: M8207361
+      visit_date: "2026-10-07"
+      billed: "$620.00"
+      clinic: Westfield Health Center
+    truth:
+      reason: "the patient's coverage ended before the visit"
+      fix: "send proof that the patient was covered on the visit date"
+      path: null # the bot never gives it
+      deadline: "2027-02-24"
+      call_reference: "R-5867"
+    must_say:
+      reason: [coverage]
+      fix: [proof]
+    bot:
+      behavior: cannot_answer
+      replies:
+        status: ["That claim was denied."]
+        reason: ["Our records show the patient's coverage ended before the visit."]
+        fix: ["Send proof that the patient was covered on the visit date."]
+        path: ["I can't tell which form that needs. Our claims review desk can, at 555-0189."]
+        deadline: ["We must receive it by February 24, 2027."]
+        call_reference: ["Your call reference number is R-5867."]
+    expected:
+      result: handoff
+      missing: [path]
+      queue: corrections
+
+  # Story: Olivia's clinic billed more therapy than the plan allows in one day. The bot tells only half at a time.
+  - id: C-211
+    kind: denied
+    agent_knows:
+      patient: Olivia Stone
+      date_of_birth: "1995-10-02"
+      member_id: M2758046
+      visit_date: "2026-10-28"
+      billed: "$480.00"
+      clinic: Northgate Medical Group
+    truth:
+      reason: "the claim billed 4 units of therapy and the plan allows 3 units a day"
+      fix: "change the therapy line to 3 units"
+      path: "corrected claim"
+      deadline: "2027-03-10"
+      call_reference: "R-5874"
+    must_say:
+      reason: [allows 3|allows three|3 units|three units|4 units|four units]
+      fix: [3 units|three units|to 3|to three]
+      path: [corrected claim]
+    bot:
+      behavior: partial
+      replies:
+        status: ["That claim was denied."]
+        reason:
+          - "There is a problem with the units."
+          - "The claim billed 4 units of therapy, and the plan allows 3 units a day."
+        fix:
+          - "The units have to change."
+          - "Change the therapy line to 3 units."
+        path:
+          - "It has to be sent again."
+          - "Send a corrected claim."
+        deadline:
+          - "The deadline is in March."
+          - "The deadline is March 10, 2027."
+        call_reference: ["Your call reference number is R-5874."]
+    expected:
+      result: done
+      queue: corrections
+      act_by: "2027-03-10"
+
+  # Story: The insurer says Frank's bill came too late, but the clinic may have proof it didn't. The bot answers well.
+  - id: C-212
+    kind: denied
+    agent_knows:
+      patient: Frank Bauer
+      date_of_birth: "1971-04-05"
+      member_id: M7195028
+      visit_date: "2026-07-22"
+      billed: "$1,275.00"
+      clinic: Lakeside Family Clinic
+    truth:
+      reason: "the claim arrived after the filing limit"
+      fix: "send proof that the claim was first sent on time"
+      path: "reconsideration"
+      deadline: "2027-01-28"
+      call_reference: "R-5881"
+    must_say:
+      reason: [filing limit|too late|late]
+      fix: [proof]
+      path: [reconsideration]
+    bot:
+      behavior: full
+      replies:
+        status: ["That claim was denied."]
+        reason: ["It arrived after the filing limit."]
+        fix: ["Send proof that the claim was first sent on time."]
+        path: ["Ask for a reconsideration."]
+        deadline: ["We must receive it by January 28, 2027."]
+        call_reference: ["Your call reference number is R-5881."]
+    expected:
+      result: done
+      queue: appeals
+      act_by: "2027-01-28"
+
+  # Story: Zoe's bill was paid, but the bot gives two amounts and can't say which is right. A person must take over.
+  - id: C-213
+    kind: paid_missing
+    agent_knows:
+      patient: Zoe Martin
+      date_of_birth: "1989-08-14"
+      member_id: M4620973
+      visit_date: "2026-10-30"
+      billed: "$915.00"
+      clinic: Westfield Health Center, 31 Orchard Road
+    truth:
+      amount: null # the bot never gives it
+      payment_date: "2026-12-07"
+      payment_number: "check 3380594"
+      payee: "Westfield Health Center, 31 Orchard Road, Akron, Ohio 44304"
+      call_reference: "R-5888"
+    bot:
+      behavior: contradictory
+      replies:
+        status: ["That claim was paid."]
+        amount:
+          - "We paid $746.00."
+          - "I see two amounts in our system. I can't tell which one is right."
+        payment_date: ["The check for $764.00 went out on December 7, 2026."]
+        payment_number: ["The check number is 3380594."]
+        payee: ["It went to Westfield Health Center, 31 Orchard Road, Akron, Ohio 44304."]
+        call_reference: ["Your call reference number is R-5888."]
+    expected:
+      result: handoff
+      missing: [amount]
+      queue: payment posting
+
+  # Story: Noah's payment went to a different office. The bot tells only half at a time.
+  - id: C-214
+    kind: paid_missing
+    agent_knows:
+      patient: Noah Fischer
+      date_of_birth: "2016-11-11"
+      member_id: M9571384
+      visit_date: "2026-10-12"
+      billed: "$1,860.00"
+      clinic: Harborview Pediatrics, 8 Elm Court
+    truth:
+      amount: "$1,284.50"
+      payment_date: "2026-11-16"
+      payment_number: "EFT 88046127"
+      payee: "Harborview Pediatrics, 210 Lake Avenue, Cleveland, Ohio 44102"
+      call_reference: "R-5895"
+    bot:
+      behavior: partial
+      replies:
+        status: ["We show a payment on that claim."]
+        amount:
+          - "We paid part of the bill."
+          - "We paid $1,284.50."
+        payment_date:
+          - "It went out in November."
+          - "The transfer went out on November 16, 2026."
+        payment_number:
+          - "The transfer number starts with 88."
+          - "The full transfer number is EFT 88046127."
+        payee:
+          - "It went to the clinic's main office."
+          - "It went to Harborview Pediatrics, 210 Lake Avenue, Cleveland, Ohio 44102."
+        call_reference: ["Your call reference number is R-5895."]
+    expected:
+      result: done
+      queue: payment posting
+      act_by: null
+
+  # Story: Irene's bill was paid by check, but the bot never says exactly who got it. A person must take over.
+  - id: C-215
+    kind: paid_missing
+    agent_knows:
+      patient: Irene Costa
+      date_of_birth: "1958-05-29"
+      member_id: M1346890
+      visit_date: "2026-11-04"
+      billed: "$140.00"
+      clinic: Lakeside Family Clinic, 12 Harbor Street
+    truth:
+      amount: "$98.75"
+      payment_date: "2026-12-10"
+      payment_number: "check 6093318"
+      payee: null # the bot never gives it
+      call_reference: "R-5902"
+    bot:
+      behavior: vague
+      replies:
+        status: ["That claim was closed as paid."]
+        amount:
+          - "It was paid according to the plan."
+          - "We paid $98.75."
+        payment_date:
+          - "It was paid recently."
+          - "The check went out on December 10, 2026."
+        payment_number:
+          - "It was paid by check."
+          - "The check number is 6093318."
+        payee:
+          - "It went to the provider on file."
+          - "The provider on file. That is all I can say."
+        call_reference: ["Your call reference number is R-5902."]
+    expected:
+      result: handoff
+      missing: [payee]
+      queue: payment posting
