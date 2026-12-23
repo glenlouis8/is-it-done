@@ -113,3 +113,14 @@ def test_one_date_said_twice_is_no_clash():
 def test_visit_date_is_no_clash():
     said = ["We need the notes from the October 20, 2026 visit.", FEB]
     assert check_dates(deadline("2027-02-19"), said, ["2026-10-20"]) is None
+
+
+@pytest.mark.parametrize("value", ["unknown", "???", "no idea", ""])
+def test_a_non_answer_with_a_real_quote_is_blocked(value):
+    problem = check_fact({"value": value, "quote": "Thank you for calling."}, SAID)
+    assert "does not come from that quote" in problem
+
+
+def test_an_answer_in_other_words_is_accepted():
+    said = ["It was denied as a duplicate of another X-ray on the same day."]
+    assert check_fact({"value": "duplicate X-ray", "quote": said[0]}, said) is None

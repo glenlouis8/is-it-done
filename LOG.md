@@ -19,7 +19,7 @@ What we did, what broke, and what is still open. Newest at the bottom of each ta
 | 5 | Dec 22 | Caller in `agent.py`, and `run.py` to run all calls | done |
 | 6 | Dec 22 | Read the AI calls together, check they feel real | done |
 | 7 | Dec 22 | Done check in `check.py`: code that blocks a wrong "done" | done. Rule 1 (insurer must have said it) built. Rule 2 (value must match quote; dates in six styles) built and switched on. Rule 3 (no finish with facts missing) built. Rule 4 (insurer's dates disagree) built. Skipped with Glen: forced hand off after two tries, no saved call (128) ever got stuck |
-| 8 | | 40 stories and a scorecard | **we are here** |
+| 8 | | 40 stories and a scorecard | **we are here**. 25 practice stories written: 5 kinds x 5 bot behaviors, 7 must end in handoff. Scorecard built in `score.py`. Left: run with and without the check, 3 times each, then 15 locked stories |
 | 9 | | Fix, then run the 15 locked stories | not started |
 | 10 | | Results page, README, video | not started |
 
@@ -40,6 +40,20 @@ What we did, what broke, and what is still open. Newest at the bottom of each ta
 | 11 | Dec 22, by Glen | Numbers said as words ("nine twenty") would be blocked even when right. Safe, costs one extra question. Our bot only uses digits | known limit, say so in README |
 | 12 | Dec 22 | Small-model Agent said "done" on Omar's call (insurer wants doctor's notes) with fax number and call reference missing (1 of 15 calls) | fixed by rule 3. In 25 live calls it stopped early finishes in 2 (Omar, Sam); all 25 ended as expected |
 | 13 | Dec 23 | Rule 4 knows only full dates, not other clashes (two amounts, two addresses). It checks that the insurer said the date again after both were heard, not that Agent asked about it. Any second date the insurer mentions counts as a clash unless the clinic already knew it | known limits, watch for them when writing the 40 stories |
+| 14 | Dec 23 | Three new stories were unfair. Lily and Aisha (paid but missing) gave no full address, so both models handed off. Hannah (on hold, two dates never settled) let Agent finish before hearing the second date | fixed in the stories, not in Agent |
+| 15 | Dec 23 | Small-model Agent saved "medical records" as Omar's document (insurer wants the doctor's notes) and said "done". All four rules pass it: real quote, nothing missing, but too vague to act on | open. The scorecard must compare facts with the truth, not only done or handoff |
+| 16 | Dec 23 | Rule 4 false alarm: Rosa's story (on hold) mentions the date the claim arrived, so Agent had to confirm the real date once more | known, costs one question. See problem 13 |
+| 17 | Dec 23 | Small-model Agent wrote "unknown" over a right fact on Fatima's call (denied, X-ray seen as a repeat), with the insurer's hello as the quote, then said "done". The quote is real and there is no number, so all four rules pass it | fixed: a value with no number must share a word with its quote (Glen spotted that blocking only the word "unknown" is weak). On saved calls it blocked 0 of 166 right word answers. In 30 live calls it stopped 6 bad notes |
+| 18 | Dec 23 | Scorecard was too strict: wanted the word "patient", Agent wrote "Ana Reed" | fixed, has a test |
+| 19 | Dec 23 | Scorecard does not grade the next action yet (who does what, by when), or repeat questions and turns, which the plan asks for | open |
+| 20 | Dec 23 | Two runs that ended in the same second got the same file name, so one overwrote the other: 8 big-model calls lost from `runs/` | fixed: file names now include the split second |
+| 21 | Dec 23 | Big-model Agent handed off Derek's call (on hold, half answers) though the bot could have answered. Missed at first because its run file was the one overwritten (problem 20) | instruction changed: stop only after two answers with nothing new. After that and the rewording below, 9 of 9 Derek calls went all the way (big 3, small 6), but it was rare before too (big model 1 of 4), so not proven. Also reworded Derek's reason, which sounded like a question to Agent |
+| 22 | Dec 23 | Small-model Agent still gives up or forgets sometimes: Ana (on hold) no expected date, Hannah (on hold, two dates) never asked for the call reference | open, these are real Agent mistakes, the scorecard counts them |
+| 23 | Dec 23 | First full comparison on the 25 practice stories, small model, 3 times each (runs 2026-12-23_1513*): check off 64 of 75 right with 8 false done, check on 71 of 75 right with 2 false done. Questions per call 5.8 and 5.9. Careful: Checker and stories were tuned on these same stories, and most of the false dones with the check off are problem 3 (asked a question and finished in the same moment) | first result, not final. The locked 15 decide |
+| 24 | Dec 23 | Scorecard was too strict: right date with the visit date beside it was marked wrong | fixed, has a test |
+| 25 | Dec 23 | Added to Agent's instructions, for both versions: never ask a question and end the call in the same turn. Small model still did it in 6 of 75 calls with the check off. Same 150 calls again (small model, runs after 15:22): check off 61 of 75 right with 12 false done, check on 69 of 75 right with 4 false done. Questions per call 5.8 and 5.8. The 4 left are vague answers the insurer really gave: Omar twice, Owen, Carl | this replaces the numbers in 23. Practice stories, not final |
+| 26 | Dec 23 | Joel's call (insurer wants lab results), check off: Agent saved an invented document, deadline and fax number and said done. Good real example for the video | keep the run file |
+| 27 | Dec 23 | Same 150 calls once more, nothing changed: check off 60 of 75 right with 10 false done, check on 70 of 75 with 3 false done. Added to round 25: check off 121 of 150 right with 22 false done, check on 139 of 150 right with 7 false done | practice result for the small model. Report both rounds together, never the nicer one |
 
 ## Decisions to make
 

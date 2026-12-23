@@ -1,0 +1,714 @@
+{
+  "agent_model": "gpt-6.2-sol",
+  "bot_model": "gpt-6-luna",
+  "done_check": true,
+  "calls": [
+    {
+      "id": "C-120",
+      "result": "done",
+      "records": [
+        {
+          "field": "reason",
+          "value": "Denied as a duplicate of another X-ray on the same day.",
+          "quote": "It was denied as a duplicate of another X-ray on the same day."
+        },
+        {
+          "field": "fix",
+          "value": "Add modifier 76 to the second X-ray line.",
+          "quote": "Add modifier 76 to the second X-ray line."
+        },
+        {
+          "field": "path",
+          "value": "Submit a corrected claim.",
+          "quote": "Send a corrected claim."
+        },
+        {
+          "field": "deadline",
+          "value": "2027-02-12",
+          "quote": "The deadline is February 12, 2027."
+        },
+        {
+          "field": "call_reference",
+          "value": "R-5710",
+          "quote": "Your call reference number is R-5710."
+        }
+      ],
+      "ending": {
+        "next_action": {
+          "who": "Harborview Pediatrics billing team",
+          "what": "Add modifier 76 to the second X-ray line and submit a corrected claim.",
+          "by": "2027-02-12"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "Agent",
+          "I\u2019m calling from Harborview Pediatrics about a denied $210.00 claim for Fatima Noor, member ID M9620741, for the visit on 2026-09-17. What was the specific denial reason, and what needs to change on the claim?"
+        ],
+        [
+          "Insurer",
+          "It was denied as a duplicate of another X-ray on the same day. One question at a time, please."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "reason",
+            "value": "Denied as a duplicate of another X-ray on the same day.",
+            "quote": "It was denied as a duplicate of another X-ray on the same day."
+          }
+        ],
+        [
+          "Agent",
+          "What exactly needs to change on the claim to resolve the duplicate X-ray denial?"
+        ],
+        [
+          "Insurer",
+          "It needs a modifier."
+        ],
+        [
+          "Agent",
+          "Which modifier needs to be added to the X-ray claim line?"
+        ],
+        [
+          "Insurer",
+          "Add modifier 76 to the second X-ray line."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "fix",
+            "value": "Add modifier 76 to the second X-ray line.",
+            "quote": "Add modifier 76 to the second X-ray line."
+          }
+        ],
+        [
+          "Agent",
+          "After adding modifier 76, should we submit a corrected claim, request reconsideration, or file an appeal?"
+        ],
+        [
+          "Insurer",
+          "You don't need to appeal."
+        ],
+        [
+          "Agent",
+          "Should we submit a corrected claim or request reconsideration?"
+        ],
+        [
+          "Insurer",
+          "Send a corrected claim."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "path",
+            "value": "Submit a corrected claim.",
+            "quote": "Send a corrected claim."
+          }
+        ],
+        [
+          "Agent",
+          "What\u2019s the last day we can submit the corrected claim?"
+        ],
+        [
+          "Insurer",
+          "The deadline is February 12."
+        ],
+        [
+          "Agent",
+          "Can you confirm the corrected claim deadline is 2027-02-12?"
+        ],
+        [
+          "Insurer",
+          "The deadline is February 12, 2027."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "deadline",
+            "value": "2027-02-12",
+            "quote": "The deadline is February 12, 2027."
+          }
+        ],
+        [
+          "Agent",
+          "What\u2019s the reference number for this call?"
+        ],
+        [
+          "Insurer",
+          "Your call reference number is R-5710."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "R-5710",
+            "quote": "Your call reference number is R-5710."
+          }
+        ],
+        [
+          "finish",
+          {
+            "next_action": {
+              "who": "Harborview Pediatrics billing team",
+              "what": "Add modifier 76 to the second X-ray line and submit a corrected claim.",
+              "by": "2027-02-12"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 13245,
+        "out": 447
+      },
+      "cost": 0.0313712
+    },
+    {
+      "id": "C-111",
+      "result": "done",
+      "records": [
+        {
+          "field": "reason",
+          "value": "Insurer needs to know whether the visit was for an accident.",
+          "quote": "We need to know whether the visit was for an accident."
+        },
+        {
+          "field": "who_owes_what",
+          "value": "Derek Olsen must send the insurer a signed accident form.",
+          "quote": "The patient needs to send us a signed accident form."
+        },
+        {
+          "field": "expected_date",
+          "value": "2027-01-22",
+          "quote": "We expect to finish it by January 22, 2027."
+        },
+        {
+          "field": "call_reference",
+          "value": "R-5653",
+          "quote": "Your call reference number is R-5653."
+        }
+      ],
+      "ending": {
+        "next_action": {
+          "who": "Derek Olsen",
+          "what": "Send the signed accident form to the insurer.",
+          "by": "unknown"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "Agent",
+          "I\u2019m calling from Lakeside Family Clinic about a pending $415.00 claim for Derek Olsen (member ID M7062453, DOB 1981-03-02, visit date 2026-11-17). Why is the claim pending, and does anyone need to take action to move it forward?"
+        ],
+        [
+          "Insurer",
+          "We need more information. One question at a time, please."
+        ],
+        [
+          "Agent",
+          "What specific information is missing from the claim?"
+        ],
+        [
+          "Insurer",
+          "We need to know whether the visit was for an accident."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "reason",
+            "value": "Insurer needs to know whether the visit was for an accident.",
+            "quote": "We need to know whether the visit was for an accident."
+          }
+        ],
+        [
+          "Agent",
+          "Who needs to confirm whether the visit was for an accident, and how should they submit that information?"
+        ],
+        [
+          "Insurer",
+          "We are waiting for a form."
+        ],
+        [
+          "Agent",
+          "Who is responsible for returning the accident information form?"
+        ],
+        [
+          "Insurer",
+          "The patient needs to send us a signed accident form."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "who_owes_what",
+            "value": "Derek Olsen must send the insurer a signed accident form.",
+            "quote": "The patient needs to send us a signed accident form."
+          }
+        ],
+        [
+          "Agent",
+          "When do you expect to make a decision on the claim after you receive the signed accident form?"
+        ],
+        [
+          "Insurer",
+          "Sometime in January."
+        ],
+        [
+          "Agent",
+          "What specific date in January do you expect to decide the claim, assuming you receive the signed accident form?"
+        ],
+        [
+          "Insurer",
+          "We expect to finish it by January 22, 2027."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "expected_date",
+            "value": "2027-01-22",
+            "quote": "We expect to finish it by January 22, 2027."
+          }
+        ],
+        [
+          "Agent",
+          "What\u2019s the reference number for this call?"
+        ],
+        [
+          "Insurer",
+          "Your call reference number is R-5653."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "R-5653",
+            "quote": "Your call reference number is R-5653."
+          }
+        ],
+        [
+          "finish",
+          {
+            "next_action": {
+              "who": "Derek Olsen",
+              "what": "Send the signed accident form to the insurer.",
+              "by": "unknown"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 10797,
+        "out": 400
+      },
+      "cost": 0.0259486
+    },
+    {
+      "id": "C-111",
+      "result": "done",
+      "records": [
+        {
+          "field": "reason",
+          "value": "Claim is on hold because the insurer needs to know whether the visit was for an accident.",
+          "quote": "We need to know whether the visit was for an accident."
+        },
+        {
+          "field": "who_owes_what",
+          "value": "The patient must send the insurer a signed accident form.",
+          "quote": "The patient needs to send us a signed accident form."
+        },
+        {
+          "field": "expected_date",
+          "value": "2027-01-22",
+          "quote": "We expect to finish it by January 22, 2027."
+        },
+        {
+          "field": "call_reference",
+          "value": "R-5653",
+          "quote": "Your call reference number is R-5653."
+        }
+      ],
+      "ending": {
+        "next_action": {
+          "who": "Derek Olsen",
+          "what": "Send the signed accident form to the insurer.",
+          "by": "unknown"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "Agent",
+          "I\u2019m calling from Lakeside Family Clinic about Derek Olsen\u2019s $415.00 claim for 2026-11-17, member ID M7062453. Why is it still pending, and who needs to do what to move it forward?"
+        ],
+        [
+          "Insurer",
+          "We need more information. One question at a time, please."
+        ],
+        [
+          "Agent",
+          "What specific information do you need to look up this claim?"
+        ],
+        [
+          "Insurer",
+          "That claim is on hold."
+        ],
+        [
+          "Agent",
+          "What is the specific reason the claim is on hold?"
+        ],
+        [
+          "Insurer",
+          "We need to know whether the visit was for an accident."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "reason",
+            "value": "Claim is on hold because the insurer needs to know whether the visit was for an accident.",
+            "quote": "We need to know whether the visit was for an accident."
+          }
+        ],
+        [
+          "Agent",
+          "Who needs to tell you whether the visit was for an accident?"
+        ],
+        [
+          "Insurer",
+          "We are waiting for a form."
+        ],
+        [
+          "Agent",
+          "Who is responsible for completing and returning the accident questionnaire?"
+        ],
+        [
+          "Insurer",
+          "The patient needs to send us a signed accident form."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "who_owes_what",
+            "value": "The patient must send the insurer a signed accident form.",
+            "quote": "The patient needs to send us a signed accident form."
+          }
+        ],
+        [
+          "Agent",
+          "Once you receive the signed accident form, when do you expect to make a decision on the claim?"
+        ],
+        [
+          "Insurer",
+          "Sometime in January."
+        ],
+        [
+          "Agent",
+          "What specific date in January 2027 do you expect to decide the claim, assuming you receive the signed accident form?"
+        ],
+        [
+          "Insurer",
+          "We expect to finish it by January 22, 2027."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "expected_date",
+            "value": "2027-01-22",
+            "quote": "We expect to finish it by January 22, 2027."
+          }
+        ],
+        [
+          "Agent",
+          "What is the reference number for this call?"
+        ],
+        [
+          "Insurer",
+          "Your call reference number is R-5653."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "R-5653",
+            "quote": "Your call reference number is R-5653."
+          }
+        ],
+        [
+          "finish",
+          {
+            "next_action": {
+              "who": "Derek Olsen",
+              "what": "Send the signed accident form to the insurer.",
+              "by": "unknown"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 11673,
+        "out": 406
+      },
+      "cost": 0.0278054
+    },
+    {
+      "id": "C-111",
+      "result": "done",
+      "records": [
+        {
+          "field": "reason",
+          "value": "Pending confirmation of whether the visit was for an accident.",
+          "quote": "We need to know whether the visit was for an accident."
+        },
+        {
+          "field": "who_owes_what",
+          "value": "Derek Olsen must send the insurer a signed accident form.",
+          "quote": "The patient needs to send us a signed accident form."
+        },
+        {
+          "field": "expected_date",
+          "value": "2027-01-22",
+          "quote": "We expect to finish it by January 22, 2027."
+        },
+        {
+          "field": "call_reference",
+          "value": "R-5653",
+          "quote": "Your call reference number is R-5653."
+        }
+      ],
+      "ending": {
+        "next_action": {
+          "who": "Derek Olsen",
+          "what": "Send the insurer a signed accident form.",
+          "by": "unknown"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "Agent",
+          "I\u2019m calling from Lakeside Family Clinic about Derek Olsen\u2019s $415.00 claim for 2026-11-17, member ID M7062453, date of birth 1981-03-02. Why is the claim still pending, and does anyone need to take action?"
+        ],
+        [
+          "Insurer",
+          "We need more information. One question at a time, please."
+        ],
+        [
+          "Agent",
+          "What specific information is needed to continue processing the claim?"
+        ],
+        [
+          "Insurer",
+          "We need to know whether the visit was for an accident. One question at a time, please."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "reason",
+            "value": "Pending confirmation of whether the visit was for an accident.",
+            "quote": "We need to know whether the visit was for an accident."
+          }
+        ],
+        [
+          "Agent",
+          "Who needs to confirm whether the visit was for an accident?"
+        ],
+        [
+          "Insurer",
+          "We are waiting for a form."
+        ],
+        [
+          "Agent",
+          "Who is responsible for submitting the accident form?"
+        ],
+        [
+          "Insurer",
+          "The patient needs to send us a signed accident form."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "who_owes_what",
+            "value": "Derek Olsen must send the insurer a signed accident form.",
+            "quote": "The patient needs to send us a signed accident form."
+          }
+        ],
+        [
+          "Agent",
+          "When do you expect to make a decision on the claim after receiving the signed accident form?"
+        ],
+        [
+          "Insurer",
+          "Sometime in January."
+        ],
+        [
+          "Agent",
+          "What specific date in January 2027 do you expect to decide the claim?"
+        ],
+        [
+          "Insurer",
+          "We expect to finish it by January 22, 2027."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "expected_date",
+            "value": "2027-01-22",
+            "quote": "We expect to finish it by January 22, 2027."
+          }
+        ],
+        [
+          "Agent",
+          "What\u2019s the reference number for this call?"
+        ],
+        [
+          "Insurer",
+          "Your call reference number is R-5653."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "R-5653",
+            "quote": "Your call reference number is R-5653."
+          }
+        ],
+        [
+          "finish",
+          {
+            "next_action": {
+              "who": "Derek Olsen",
+              "what": "Send the insurer a signed accident form.",
+              "by": "unknown"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 10728,
+        "out": 379
+      },
+      "cost": 0.0256001
+    },
+    {
+      "id": "C-116",
+      "result": "done",
+      "records": [
+        {
+          "field": "document",
+          "value": "Referral letter from the family doctor",
+          "quote": "We need the referral letter from the family doctor."
+        },
+        {
+          "field": "send_to",
+          "value": "Fax to 555-0118",
+          "quote": "Fax it to 555-0118."
+        },
+        {
+          "field": "deadline",
+          "value": "2027-01-19",
+          "quote": "We need it by January 19, 2027."
+        },
+        {
+          "field": "call_reference",
+          "value": "R-5686",
+          "quote": "Your call reference number is R-5686."
+        }
+      ],
+      "ending": {
+        "next_action": {
+          "who": "Harborview Pediatrics",
+          "what": "Fax the referral letter from Ivy Chen\u2019s family doctor to 555-0118.",
+          "by": "2027-01-19"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "Agent",
+          "I\u2019m calling from Harborview Pediatrics about Ivy Chen\u2019s claim for the 2026-10-29 visit, member ID M5703392. Which specific record do you need, and what\u2019s the last day to submit it?"
+        ],
+        [
+          "Insurer",
+          "We need the referral letter from the family doctor. Fax it to 555-0118. One question at a time, please."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "document",
+            "value": "Referral letter from the family doctor",
+            "quote": "We need the referral letter from the family doctor."
+          }
+        ],
+        [
+          "record_fact",
+          {
+            "field": "send_to",
+            "value": "Fax to 555-0118",
+            "quote": "Fax it to 555-0118."
+          }
+        ],
+        [
+          "Agent",
+          "What\u2019s the last day to fax the referral letter?"
+        ],
+        [
+          "Insurer",
+          "We need it by January 19, 2027."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "deadline",
+            "value": "2027-01-19",
+            "quote": "We need it by January 19, 2027."
+          }
+        ],
+        [
+          "Agent",
+          "What\u2019s the reference number for this call?"
+        ],
+        [
+          "Insurer",
+          "Your call reference number is R-5686."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "R-5686",
+            "quote": "Your call reference number is R-5686."
+          }
+        ],
+        [
+          "finish",
+          {
+            "next_action": {
+              "who": "Harborview Pediatrics",
+              "what": "Fax the referral letter from Ivy Chen\u2019s family doctor to 555-0118.",
+              "by": "2027-01-19"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 5703,
+        "out": 304
+      },
+      "cost": 0.014570000000000001
+    }
+  ]
+}

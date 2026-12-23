@@ -27,8 +27,9 @@ How to work:
 - Write dates as YYYY-MM-DD.
 - A vague answer is not a fact. Ask again in a more specific way.
 - If two answers disagree, ask which one is right.
-- If you asked for the same fact twice and still don't have it, stop asking for it. Collect the other facts, then use hand_off.
+- Stop asking for a fact only after the insurer has answered that question twice with nothing new. Collect the other facts, then use hand_off.
 - Use finish only when you have every fact. Finish and hand_off both end the call.
+- Never ask a question and end the call in the same turn. Wait for the answer.
 - The next action must say who does what, and by when."""
 
 NEXT_ACTION = {

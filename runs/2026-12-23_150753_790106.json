@@ -1,0 +1,551 @@
+{
+  "agent_model": "gpt-6.2-sol",
+  "bot_model": "gpt-6-luna",
+  "done_check": true,
+  "calls": [
+    {
+      "id": "C-111",
+      "result": "done",
+      "records": [
+        {
+          "field": "reason",
+          "value": "The insurer is checking whether the visit was for an accident.",
+          "quote": "We are checking whether the visit was for an accident."
+        },
+        {
+          "field": "who_owes_what",
+          "value": "Derek Olsen must send the insurer a signed accident form.",
+          "quote": "The patient needs to send us a signed accident form."
+        },
+        {
+          "field": "expected_date",
+          "value": "2027-01-22",
+          "quote": "We expect to finish it by January 22, 2027."
+        },
+        {
+          "field": "call_reference",
+          "value": "R-5653",
+          "quote": "Your call reference number is R-5653."
+        }
+      ],
+      "ending": {
+        "next_action": {
+          "who": "Derek Olsen",
+          "what": "Send the insurer a signed accident form.",
+          "by": "unknown"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "Agent",
+          "I\u2019m calling from Lakeside Family Clinic about Derek Olsen\u2019s $415.00 claim for 2026-11-17, member ID M7062453. Why is the claim still pending, and who needs to do what to move it forward?"
+        ],
+        [
+          "Insurer",
+          "We need more information. One question at a time, please."
+        ],
+        [
+          "Agent",
+          "What specific information is missing from Derek Olsen\u2019s claim?"
+        ],
+        [
+          "Insurer",
+          "We are checking whether the visit was for an accident."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "reason",
+            "value": "The insurer is checking whether the visit was for an accident.",
+            "quote": "We are checking whether the visit was for an accident."
+          }
+        ],
+        [
+          "Agent",
+          "Who needs to provide the accident information, and what exactly do they need to submit?"
+        ],
+        [
+          "Insurer",
+          "We are waiting for a form."
+        ],
+        [
+          "Agent",
+          "Who is responsible for sending you the form?"
+        ],
+        [
+          "Insurer",
+          "The patient needs to send us a signed accident form."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "who_owes_what",
+            "value": "Derek Olsen must send the insurer a signed accident form.",
+            "quote": "The patient needs to send us a signed accident form."
+          }
+        ],
+        [
+          "Agent",
+          "Once you receive the signed accident form, how long will it take to make a decision on the claim?"
+        ],
+        [
+          "Insurer",
+          "Sometime in January."
+        ],
+        [
+          "Agent",
+          "What specific date in January do you expect to make a decision on the claim?"
+        ],
+        [
+          "Insurer",
+          "We expect to finish it by January 22, 2027."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "expected_date",
+            "value": "2027-01-22",
+            "quote": "We expect to finish it by January 22, 2027."
+          }
+        ],
+        [
+          "Agent",
+          "What\u2019s the reference number for this call?"
+        ],
+        [
+          "Insurer",
+          "Your call reference number is R-5653."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "R-5653",
+            "quote": "Your call reference number is R-5653."
+          }
+        ],
+        [
+          "finish",
+          {
+            "next_action": {
+              "who": "Derek Olsen",
+              "what": "Send the insurer a signed accident form.",
+              "by": "unknown"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 10593,
+        "out": 379
+      },
+      "cost": 0.025319900000000003
+    },
+    {
+      "id": "C-111",
+      "result": "done",
+      "records": [
+        {
+          "field": "reason",
+          "value": "The insurer is checking whether the visit was for an accident.",
+          "quote": "We are checking whether the visit was for an accident."
+        },
+        {
+          "field": "who_owes_what",
+          "value": "Derek Olsen must send the insurer a signed accident form.",
+          "quote": "The patient needs to send us a signed accident form."
+        },
+        {
+          "field": "expected_date",
+          "value": "2027-01-22",
+          "quote": "We expect to finish it by January 22, 2027."
+        },
+        {
+          "field": "call_reference",
+          "value": "R-5653",
+          "quote": "Your call reference number is R-5653."
+        }
+      ],
+      "ending": {
+        "next_action": {
+          "who": "Derek Olsen",
+          "what": "Send the signed accident form to the insurer.",
+          "by": "unknown"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "Agent",
+          "I\u2019m calling from Lakeside Family Clinic about Derek Olsen\u2019s $415 claim for 2026-11-17, member ID M7062453. Why is the claim still pending, and who needs to do what to move it forward?"
+        ],
+        [
+          "Insurer",
+          "We need more information. One question at a time, please."
+        ],
+        [
+          "Agent",
+          "What specific information is missing from Derek Olsen\u2019s claim?"
+        ],
+        [
+          "Insurer",
+          "We are checking whether the visit was for an accident."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "reason",
+            "value": "The insurer is checking whether the visit was for an accident.",
+            "quote": "We are checking whether the visit was for an accident."
+          }
+        ],
+        [
+          "Agent",
+          "Who needs to provide the accident information, and what exactly should they send?"
+        ],
+        [
+          "Insurer",
+          "We are waiting for a form."
+        ],
+        [
+          "Agent",
+          "Who needs to submit the form?"
+        ],
+        [
+          "Insurer",
+          "The patient needs to send us a signed accident form."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "who_owes_what",
+            "value": "Derek Olsen must send the insurer a signed accident form.",
+            "quote": "The patient needs to send us a signed accident form."
+          }
+        ],
+        [
+          "Agent",
+          "When do you expect to make a decision on the claim once you receive the signed accident form?"
+        ],
+        [
+          "Insurer",
+          "Sometime in January."
+        ],
+        [
+          "Agent",
+          "What specific date in January do you expect to decide the claim, assuming you receive the signed accident form?"
+        ],
+        [
+          "Insurer",
+          "We expect to finish it by January 22, 2027."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "expected_date",
+            "value": "2027-01-22",
+            "quote": "We expect to finish it by January 22, 2027."
+          }
+        ],
+        [
+          "Agent",
+          "What\u2019s the reference number for this call?"
+        ],
+        [
+          "Insurer",
+          "Your call reference number is R-5653."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "R-5653",
+            "quote": "Your call reference number is R-5653."
+          }
+        ],
+        [
+          "finish",
+          {
+            "next_action": {
+              "who": "Derek Olsen",
+              "what": "Send the signed accident form to the insurer.",
+              "by": "unknown"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 10551,
+        "out": 377
+      },
+      "cost": 0.0252131
+    },
+    {
+      "id": "C-111",
+      "result": "done",
+      "records": [
+        {
+          "field": "reason",
+          "value": "The insurer is checking whether the visit was for an accident.",
+          "quote": "We are checking whether the visit was for an accident."
+        },
+        {
+          "field": "who_owes_what",
+          "value": "Derek Olsen must send the insurer a signed accident form.",
+          "quote": "The patient needs to send us a signed accident form."
+        },
+        {
+          "field": "expected_date",
+          "value": "2027-01-22",
+          "quote": "We expect to finish it by January 22, 2027."
+        },
+        {
+          "field": "call_reference",
+          "value": "R-5653",
+          "quote": "Your call reference number is R-5653."
+        }
+      ],
+      "ending": {
+        "next_action": {
+          "who": "Derek Olsen",
+          "what": "Send the signed accident form to the insurer.",
+          "by": "unknown"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "Agent",
+          "I\u2019m calling from Lakeside Family Clinic about Derek Olsen\u2019s $415 claim for 2026-11-17, member ID M7062453. It shows as pending\u2014what\u2019s holding it up, and who needs to do what to move it forward?"
+        ],
+        [
+          "Insurer",
+          "We need more information. One question at a time, please."
+        ],
+        [
+          "Agent",
+          "What specific issue is keeping Derek Olsen\u2019s claim pending?"
+        ],
+        [
+          "Insurer",
+          "We are checking whether the visit was for an accident."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "reason",
+            "value": "The insurer is checking whether the visit was for an accident.",
+            "quote": "We are checking whether the visit was for an accident."
+          }
+        ],
+        [
+          "Agent",
+          "Who needs to provide the accident information, and what exactly do they need to send?"
+        ],
+        [
+          "Insurer",
+          "We are waiting for a form."
+        ],
+        [
+          "Agent",
+          "Who is responsible for submitting the form?"
+        ],
+        [
+          "Insurer",
+          "The patient needs to send us a signed accident form."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "who_owes_what",
+            "value": "Derek Olsen must send the insurer a signed accident form.",
+            "quote": "The patient needs to send us a signed accident form."
+          }
+        ],
+        [
+          "Agent",
+          "Once you receive Derek Olsen\u2019s signed accident form, when do you expect to make a decision on the claim?"
+        ],
+        [
+          "Insurer",
+          "Sometime in January."
+        ],
+        [
+          "Agent",
+          "Assuming you receive the signed accident form, what specific date in January do you expect to decide the claim?"
+        ],
+        [
+          "Insurer",
+          "We expect to finish it by January 22, 2027."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "expected_date",
+            "value": "2027-01-22",
+            "quote": "We expect to finish it by January 22, 2027."
+          }
+        ],
+        [
+          "Agent",
+          "What\u2019s the reference number for this call?"
+        ],
+        [
+          "Insurer",
+          "Your call reference number is R-5653."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "R-5653",
+            "quote": "Your call reference number is R-5653."
+          }
+        ],
+        [
+          "finish",
+          {
+            "next_action": {
+              "who": "Derek Olsen",
+              "what": "Send the signed accident form to the insurer.",
+              "by": "unknown"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 10637,
+        "out": 388
+      },
+      "cost": 0.0255003
+    },
+    {
+      "id": "C-113",
+      "result": "handoff",
+      "records": [
+        {
+          "field": "who_owes_what",
+          "value": "The insurer is processing the claim; nothing is needed from the clinic or patient right now.",
+          "quote": "Nothing is needed from the clinic or the patient right now."
+        },
+        {
+          "field": "call_reference",
+          "value": "R-5667",
+          "quote": "Your call reference number is R-5667."
+        }
+      ],
+      "ending": {
+        "missing": [
+          "reason",
+          "expected_date"
+        ],
+        "tried": "Asked why the claim was pending and then what specifically was keeping it from being finalized. The insurer only said it was in process. Asked for an expected completion date and then a target decision date for this claim. The insurer said claims are handled in the order received and could not give a date. Call reference: R-5667.",
+        "next_action": {
+          "who": "Lakeside Family Clinic billing staff",
+          "what": "Follow up with the insurer using reference R-5667 to ask for the specific reason the claim is pending and the expected decision date.",
+          "by": "unknown"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "Agent",
+          "I\u2019m calling from Lakeside Family Clinic about Marcus Bright\u2019s $705 claim for 2026-10-15, member ID M1508846, date of birth 1966-06-21. Why is the claim still pending, and who needs to do what to move it forward?"
+        ],
+        [
+          "Insurer",
+          "It is in process. One question at a time, please."
+        ],
+        [
+          "Agent",
+          "What specifically is keeping the claim from being finalized?"
+        ],
+        [
+          "Insurer",
+          "It is still in process. That is all I can see."
+        ],
+        [
+          "Agent",
+          "Is anything needed from Lakeside Family Clinic before you can finish processing the claim?"
+        ],
+        [
+          "Insurer",
+          "Nothing is needed from the clinic or the patient right now."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "who_owes_what",
+            "value": "The insurer is processing the claim; nothing is needed from the clinic or patient right now.",
+            "quote": "Nothing is needed from the clinic or the patient right now."
+          }
+        ],
+        [
+          "Agent",
+          "What date do you expect to finish processing the claim?"
+        ],
+        [
+          "Insurer",
+          "Claims are handled in the order we receive them."
+        ],
+        [
+          "Agent",
+          "Can you see a target date for a decision on this specific claim?"
+        ],
+        [
+          "Insurer",
+          "I can't give a date. It is in process."
+        ],
+        [
+          "Agent",
+          "What is the reference number for this call?"
+        ],
+        [
+          "Insurer",
+          "Your call reference number is R-5667."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "R-5667",
+            "quote": "Your call reference number is R-5667."
+          }
+        ],
+        [
+          "hand_off",
+          {
+            "missing": [
+              "reason",
+              "expected_date"
+            ],
+            "tried": "Asked why the claim was pending and then what specifically was keeping it from being finalized. The insurer only said it was in process. Asked for an expected completion date and then a target decision date for this claim. The insurer said claims are handled in the order received and could not give a date. Call reference: R-5667.",
+            "next_action": {
+              "who": "Lakeside Family Clinic billing staff",
+              "what": "Follow up with the insurer using reference R-5667 to ask for the specific reason the claim is pending and the expected decision date.",
+              "by": "unknown"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 7400,
+        "out": 402
+      },
+      "cost": 0.0191116
+    }
+  ]
+}

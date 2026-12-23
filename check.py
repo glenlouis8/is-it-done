@@ -53,6 +53,12 @@ def numbers_match(value, quote):
     return all(number in quote_numbers for number in re.findall(r"\d+", value))
 
 
+def shares_a_word(value, quote):
+    """True if the value and the quote have a word in common. Short words like "the" don't count."""
+    quote_words = plain(quote).split()
+    return any(word in quote_words for word in plain(value).split() if len(word) > 3)
+
+
 def check_fact(fact, insurer_lines):
     """Return None if the fact is accepted, or the reason it is blocked."""
     if not insurer_said(fact["quote"], insurer_lines):
@@ -65,6 +71,9 @@ def check_fact(fact, insurer_lines):
         value = value.replace(date, "")  # checked, so leave it out of the number check
     if not numbers_match(value, fact["quote"]):
         return "Blocked: the number in the value is not in that quote. Ask the insurer to confirm the number."
+    has_number = re.search(r"\d", fact["value"])
+    if not has_number and not shares_a_word(fact["value"], fact["quote"]):
+        return "Blocked: the value does not come from that quote. Use the insurer's words. If you don't know it yet, ask."
     return None
 
 

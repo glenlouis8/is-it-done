@@ -1,0 +1,455 @@
+{
+  "agent_model": "gpt-6-luna",
+  "bot_model": "gpt-6-luna",
+  "done_check": true,
+  "calls": [
+    {
+      "id": "C-112",
+      "result": "handoff",
+      "records": [
+        {
+          "field": "reason",
+          "value": "The plan's active status on the visit date is being checked.",
+          "quote": "We are checking whether the plan was active on the visit date."
+        },
+        {
+          "field": "expected_date",
+          "value": "2027-01-13",
+          "quote": "We should decide by January 13, 2027."
+        },
+        {
+          "field": "who_owes_what",
+          "value": "The patient's employer needs to confirm the coverage dates.",
+          "quote": "The patient's employer needs to confirm the coverage dates."
+        },
+        {
+          "field": "call_reference",
+          "value": "R-5660",
+          "quote": "Your call reference number is R-5660."
+        }
+      ],
+      "ending": {
+        "missing": [
+          "expected_date"
+        ],
+        "tried": "The insurer said, \u201cWe should decide by January 13, 2027.\u201d Later it said, \u201cWe expect to finish it by February 3, 2027.\u201d When asked which date was correct, the insurer said it could not tell which date was right.",
+        "next_action": {
+          "who": "The patient's employer",
+          "what": "Confirm the coverage dates; a clinic staff member should follow up with the insurer to clarify the expected decision date.",
+          "by": "unknown"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "Agent",
+          "I\u2019m checking claim M9915037 for Hannah Weiss, for the 2026-11-05 visit at Harborview Pediatrics, billed for $230. Could you tell me why it\u2019s pending or not found?"
+        ],
+        [
+          "Insurer",
+          "We are checking whether the plan was active on the visit date. We should decide by January 13, 2027."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "reason",
+            "value": "The plan's active status on the visit date is being checked.",
+            "quote": "We are checking whether the plan was active on the visit date."
+          }
+        ],
+        [
+          "record_fact",
+          {
+            "field": "expected_date",
+            "value": "2027-01-13",
+            "quote": "We should decide by January 13, 2027."
+          }
+        ],
+        [
+          "Agent",
+          "Does the clinic or patient need to send anything or take any action while you check the plan\u2019s status? Also, what is the reference number for this call?"
+        ],
+        [
+          "Insurer",
+          "The patient's employer needs to confirm the coverage dates. We expect to finish it by February 3, 2027. One question at a time, please."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "who_owes_what",
+            "value": "The patient's employer needs to confirm the coverage dates.",
+            "quote": "The patient's employer needs to confirm the coverage dates."
+          }
+        ],
+        [
+          "Agent",
+          "You first said you should decide by January 13, 2027, and now you expect to finish by February 3, 2027. Which date is the correct expected decision or completion date?"
+        ],
+        [
+          "Insurer",
+          "I see two dates in our system. I can't tell which one is right."
+        ],
+        [
+          "Agent",
+          "What is the reference number for this call?"
+        ],
+        [
+          "Insurer",
+          "Your call reference number is R-5660."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "R-5660",
+            "quote": "Your call reference number is R-5660."
+          }
+        ],
+        [
+          "hand_off",
+          {
+            "missing": [
+              "expected_date"
+            ],
+            "tried": "The insurer said, \u201cWe should decide by January 13, 2027.\u201d Later it said, \u201cWe expect to finish it by February 3, 2027.\u201d When asked which date was correct, the insurer said it could not tell which date was right.",
+            "next_action": {
+              "who": "The patient's employer",
+              "what": "Confirm the coverage dates; a clinic staff member should follow up with the insurer to clarify the expected decision date.",
+              "by": "unknown"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 7502,
+        "out": 637
+      },
+      "cost": 0.0012647000000000001
+    },
+    {
+      "id": "C-122",
+      "result": "done",
+      "records": [
+        {
+          "field": "amount",
+          "value": "$186.40",
+          "quote": "We paid $186.40."
+        },
+        {
+          "field": "payment_date",
+          "value": "2026-11-24",
+          "quote": "The transfer went out on 11/24/2026."
+        },
+        {
+          "field": "payment_number",
+          "value": "EFT 20551873",
+          "quote": "The transfer number is EFT 20551873."
+        },
+        {
+          "field": "payee",
+          "value": "Harborview Pediatrics, 8 Elm Court",
+          "quote": "It went to Harborview Pediatrics, 8 Elm Court."
+        },
+        {
+          "field": "call_reference",
+          "value": "R-5722",
+          "quote": "Your call reference number is R-5722."
+        }
+      ],
+      "ending": {
+        "next_action": {
+          "who": "Clinic billing staff",
+          "what": "Post the $186.40 payment (transfer EFT 20551873) to Lily Tran\u2019s claim and reconcile the remaining balance.",
+          "by": "unknown"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "Agent",
+          "I\u2019m calling about Lily Tran\u2019s claim for the 2026-10-20 visit, member ID M6175530. How much was paid, and on what date?"
+        ],
+        [
+          "Insurer",
+          "We paid $186.40. One question at a time, please."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "amount",
+            "value": "$186.40",
+            "quote": "We paid $186.40."
+          }
+        ],
+        [
+          "Agent",
+          "What date was the $186.40 payment issued?"
+        ],
+        [
+          "Insurer",
+          "The transfer went out on 11/24/2026."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "payment_date",
+            "value": "2026-11-24",
+            "quote": "The transfer went out on 11/24/2026."
+          }
+        ],
+        [
+          "Agent",
+          "What was the transfer number?"
+        ],
+        [
+          "Insurer",
+          "The transfer number is EFT 20551873."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "payment_number",
+            "value": "EFT 20551873",
+            "quote": "The transfer number is EFT 20551873."
+          }
+        ],
+        [
+          "Agent",
+          "Who was the payment made payable to, and what address was it sent to?"
+        ],
+        [
+          "Insurer",
+          "It went to Harborview Pediatrics, 8 Elm Court."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "payee",
+            "value": "Harborview Pediatrics, 8 Elm Court",
+            "quote": "It went to Harborview Pediatrics, 8 Elm Court."
+          }
+        ],
+        [
+          "Agent",
+          "What is the reference number for this call?"
+        ],
+        [
+          "Insurer",
+          "Your call reference number is R-5722."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "R-5722",
+            "quote": "Your call reference number is R-5722."
+          }
+        ],
+        [
+          "finish",
+          {
+            "next_action": {
+              "who": "Clinic billing staff",
+              "what": "Post the $186.40 payment (transfer EFT 20551873) to Lily Tran\u2019s claim and reconcile the remaining balance.",
+              "by": "unknown"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 9376,
+        "out": 426
+      },
+      "cost": 0.001367
+    },
+    {
+      "id": "C-124",
+      "result": "done",
+      "records": [
+        {
+          "field": "amount",
+          "value": "$640.00",
+          "quote": "The amount was $640.00."
+        },
+        {
+          "field": "payment_date",
+          "value": "2026-12-03",
+          "quote": "The check went out on December 3, 2026."
+        },
+        {
+          "field": "payment_number",
+          "value": "5520318",
+          "quote": "The full check number is 5520318."
+        },
+        {
+          "field": "payee",
+          "value": "Lakeside Family Clinic, P.O. Box 340, Dayton, Ohio 45401",
+          "quote": "It went to Lakeside Family Clinic, P.O. Box 340, Dayton, Ohio 45401."
+        },
+        {
+          "field": "call_reference",
+          "value": "R-5736",
+          "quote": "Your call reference number is R-5736."
+        }
+      ],
+      "ending": {
+        "next_action": {
+          "who": "Lakeside Family Clinic billing staff",
+          "what": "Post the $640.00 payment to Aisha Grant\u2019s claim using check 5520318, and reconcile the payment details.",
+          "by": "unknown"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "Agent",
+          "I\u2019m calling about Aisha Grant\u2019s claim for the 2026-11-02 visit. How much was paid, and on what date?"
+        ],
+        [
+          "Insurer",
+          "We paid six hundred forty dollars. One question at a time, please."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "amount",
+            "value": "$640.00",
+            "quote": "We paid six hundred forty dollars."
+          }
+        ],
+        [
+          "blocked",
+          "Blocked: the number in the value is not in that quote. Ask the insurer to confirm the number."
+        ],
+        [
+          "Agent",
+          "Could you confirm the paid amount in dollars and cents, using digits?"
+        ],
+        [
+          "Insurer",
+          "The amount was $640.00."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "amount",
+            "value": "$640.00",
+            "quote": "The amount was $640.00."
+          }
+        ],
+        [
+          "Agent",
+          "What date was the payment issued?"
+        ],
+        [
+          "Insurer",
+          "The check went out on December 3."
+        ],
+        [
+          "Agent",
+          "What year was that? Please give the full payment date, including the year."
+        ],
+        [
+          "Insurer",
+          "The check went out on December 3, 2026."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "payment_date",
+            "value": "2026-12-03",
+            "quote": "The check went out on December 3, 2026."
+          }
+        ],
+        [
+          "Agent",
+          "What was the check number?"
+        ],
+        [
+          "Insurer",
+          "The check number ends in 318."
+        ],
+        [
+          "Agent",
+          "Please provide the complete check number, not just the ending digits."
+        ],
+        [
+          "Insurer",
+          "The full check number is 5520318."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "payment_number",
+            "value": "5520318",
+            "quote": "The full check number is 5520318."
+          }
+        ],
+        [
+          "Agent",
+          "Who was the check made payable to, and what address was it sent to?"
+        ],
+        [
+          "Insurer",
+          "It went to a P.O. box."
+        ],
+        [
+          "Agent",
+          "What name was the check payable to, and what is the complete P.O. box mailing address?"
+        ],
+        [
+          "Insurer",
+          "It went to Lakeside Family Clinic, P.O. Box 340, Dayton, Ohio 45401."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "payee",
+            "value": "Lakeside Family Clinic, P.O. Box 340, Dayton, Ohio 45401",
+            "quote": "It went to Lakeside Family Clinic, P.O. Box 340, Dayton, Ohio 45401."
+          }
+        ],
+        [
+          "Agent",
+          "What is the reference number for this call?"
+        ],
+        [
+          "Insurer",
+          "Your call reference number is R-5736."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "R-5736",
+            "quote": "Your call reference number is R-5736."
+          }
+        ],
+        [
+          "finish",
+          {
+            "next_action": {
+              "who": "Lakeside Family Clinic billing staff",
+              "what": "Post the $640.00 payment to Aisha Grant\u2019s claim using check 5520318, and reconcile the payment details.",
+              "by": "unknown"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 16740,
+        "out": 705
+      },
+      "cost": 0.0024595
+    }
+  ]
+}

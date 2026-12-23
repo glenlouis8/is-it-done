@@ -72,7 +72,8 @@ def main():
         show(call, claims[call["id"]])
     print(f"\nTotal cost: ${sum(call['cost'] for call in calls):.4f}")
 
-    path = Path("runs") / f"{datetime.now():%Y-%m-%d_%H%M%S}.json"
+    # %f is the split second, so two runs that end together never overwrite each other
+    path = Path("runs") / f"{datetime.now():%Y-%m-%d_%H%M%S_%f}.json"
     path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps({"agent_model": AGENT_MODEL, "bot_model": BOT_MODEL, "done_check": use_check, "calls": calls}, indent=2))
     print(f"Saved to {path}")

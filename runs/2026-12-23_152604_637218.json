@@ -1,0 +1,1167 @@
+{
+  "agent_model": "gpt-6-luna",
+  "bot_model": "gpt-6-luna",
+  "done_check": false,
+  "calls": [
+    {
+      "id": "C-109",
+      "result": "handoff",
+      "records": [
+        {
+          "field": "reason",
+          "value": "unknown",
+          "quote": "unknown"
+        },
+        {
+          "field": "reason",
+          "value": "The electronic file it was in failed to load on our side.",
+          "quote": "The electronic file it was in failed to load on our side."
+        },
+        {
+          "field": "resubmit_to",
+          "value": "unknown",
+          "quote": "unknown"
+        },
+        {
+          "field": "resubmit_to",
+          "value": "electronically to payer ID 33915",
+          "quote": "Resubmit it electronically to payer ID 33915."
+        },
+        {
+          "field": "filing_limit",
+          "value": "unknown",
+          "quote": "unknown"
+        },
+        {
+          "field": "filing_limit",
+          "value": "unknown",
+          "quote": "unknown"
+        },
+        {
+          "field": "call_reference",
+          "value": "unknown",
+          "quote": "unknown"
+        },
+        {
+          "field": "call_reference",
+          "value": "R-5641",
+          "quote": "Your call reference number is R-5641."
+        }
+      ],
+      "ending": {
+        "missing": [
+          "filing_limit"
+        ],
+        "tried": "Asked for the filing-limit date; insurer said, \"I can't see the filing limit. It depends on the clinic's contract. Our contracts team has it, at 555-0131.\" Asked again whether it could check the date or confirm the contracts team is the only source; insurer repeated the same answer.",
+        "next_action": {
+          "who": "Northgate Medical Group",
+          "what": "Call the insurer\u2019s contracts team at 555-0131 to confirm the claim filing deadline, then resubmit electronically to payer ID 33915.",
+          "by": "unknown"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "Agent",
+          "I\u2019m calling about Paul Novak\u2019s claim for the 2026-08-18 visit, member ID M4170925, billed at $860. The electronic status is \u201cnot_found\u201d; can you tell me why it isn\u2019t found and where we should resubmit it?"
+        ],
+        [
+          "record_fact",
+          {
+            "field": "reason",
+            "value": "unknown",
+            "quote": "unknown"
+          }
+        ],
+        [
+          "Insurer",
+          "The electronic file it was in failed to load on our side. One question at a time, please."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "reason",
+            "value": "The electronic file it was in failed to load on our side.",
+            "quote": "The electronic file it was in failed to load on our side."
+          }
+        ],
+        [
+          "Agent",
+          "Understood. Where should Northgate Medical Group resubmit the claim?"
+        ],
+        [
+          "record_fact",
+          {
+            "field": "resubmit_to",
+            "value": "unknown",
+            "quote": "unknown"
+          }
+        ],
+        [
+          "Insurer",
+          "Resubmit it electronically to payer ID 33915."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "resubmit_to",
+            "value": "electronically to payer ID 33915",
+            "quote": "Resubmit it electronically to payer ID 33915."
+          }
+        ],
+        [
+          "Agent",
+          "What is the last date this claim can be filed?"
+        ],
+        [
+          "record_fact",
+          {
+            "field": "filing_limit",
+            "value": "unknown",
+            "quote": "unknown"
+          }
+        ],
+        [
+          "Insurer",
+          "I can't see the filing limit. It depends on the clinic's contract. Our contracts team has it, at 555-0131."
+        ],
+        [
+          "Agent",
+          "Can you check the claim\u2019s filing-limit date, or confirm that only the contracts team at 555-0131 can provide it?"
+        ],
+        [
+          "record_fact",
+          {
+            "field": "filing_limit",
+            "value": "unknown",
+            "quote": "unknown"
+          }
+        ],
+        [
+          "Insurer",
+          "I can't see the filing limit. It depends on the clinic's contract. Our contracts team has it, at 555-0131."
+        ],
+        [
+          "Agent",
+          "Thanks. What reference number should we use for this call?"
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "unknown",
+            "quote": "unknown"
+          }
+        ],
+        [
+          "Insurer",
+          "Your call reference number is R-5641."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "R-5641",
+            "quote": "Your call reference number is R-5641."
+          }
+        ],
+        [
+          "hand_off",
+          {
+            "missing": [
+              "filing_limit"
+            ],
+            "tried": "Asked for the filing-limit date; insurer said, \"I can't see the filing limit. It depends on the clinic's contract. Our contracts team has it, at 555-0131.\" Asked again whether it could check the date or confirm the contracts team is the only source; insurer repeated the same answer.",
+            "next_action": {
+              "who": "Northgate Medical Group",
+              "what": "Call the insurer\u2019s contracts team at 555-0131 to confirm the claim filing deadline, then resubmit electronically to payer ID 33915.",
+              "by": "unknown"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 9326,
+        "out": 770
+      },
+      "cost": 0.0015572
+    },
+    {
+      "id": "C-110",
+      "result": "done",
+      "records": [
+        {
+          "field": "reason",
+          "value": "Waiting for review by the insurer's medical team",
+          "quote": "It is waiting for a review by our medical team."
+        },
+        {
+          "field": "who_owes_what",
+          "value": "The insurer's medical team must finish the review; nothing is needed from the clinic or patient",
+          "quote": "Our medical team has to finish the review. Nothing is needed from the clinic or the patient."
+        },
+        {
+          "field": "expected_date",
+          "value": "unknown",
+          "quote": ""
+        },
+        {
+          "field": "expected_date",
+          "value": "2027-01-11",
+          "quote": "We expect to finish it by January 11, 2027."
+        },
+        {
+          "field": "call_reference",
+          "value": "unknown",
+          "quote": ""
+        },
+        {
+          "field": "call_reference",
+          "value": "R-5648",
+          "quote": "Your call reference number is R-5648."
+        }
+      ],
+      "ending": {
+        "next_action": {
+          "who": "Insurer's medical team",
+          "what": "Finish the medical review and issue a decision",
+          "by": "2027-01-11"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "Agent",
+          "I\u2019m calling about Rosa Delgado\u2019s claim for the 2026-11-24 visit, member ID M3391872, billed at $1,320. Could you check why it\u2019s still pending and tell me whether anything is needed from the clinic or patient?"
+        ],
+        [
+          "Insurer",
+          "We received it on December 2, 2026. It is waiting for a review by our medical team. One question at a time, please."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "reason",
+            "value": "Waiting for review by the insurer's medical team",
+            "quote": "It is waiting for a review by our medical team."
+          }
+        ],
+        [
+          "Agent",
+          "Does the clinic or patient need to send anything or take any action for this claim to proceed?"
+        ],
+        [
+          "Insurer",
+          "Our medical team has to finish the review. Nothing is needed from the clinic or the patient."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "who_owes_what",
+            "value": "The insurer's medical team must finish the review; nothing is needed from the clinic or patient",
+            "quote": "Our medical team has to finish the review. Nothing is needed from the clinic or the patient."
+          }
+        ],
+        [
+          "Agent",
+          "When does your medical team expect to finish the review or make a decision?"
+        ],
+        [
+          "record_fact",
+          {
+            "field": "expected_date",
+            "value": "unknown",
+            "quote": ""
+          }
+        ],
+        [
+          "Insurer",
+          "We expect to finish it by January 11, 2027."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "expected_date",
+            "value": "2027-01-11",
+            "quote": "We expect to finish it by January 11, 2027."
+          }
+        ],
+        [
+          "Agent",
+          "What is the reference number for this call?"
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "unknown",
+            "quote": ""
+          }
+        ],
+        [
+          "Insurer",
+          "Your call reference number is R-5648."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "R-5648",
+            "quote": "Your call reference number is R-5648."
+          }
+        ],
+        [
+          "finish",
+          {
+            "next_action": {
+              "who": "Insurer's medical team",
+              "what": "Finish the medical review and issue a decision",
+              "by": "2027-01-11"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 8844,
+        "out": 590
+      },
+      "cost": 0.0013713000000000002
+    },
+    {
+      "id": "C-111",
+      "result": "done",
+      "records": [
+        {
+          "field": "reason",
+          "value": "unknown",
+          "quote": "unknown"
+        },
+        {
+          "field": "reason",
+          "value": "unknown",
+          "quote": "unknown"
+        },
+        {
+          "field": "reason",
+          "value": "The insurer is checking whether the visit was for an accident.",
+          "quote": "We are checking whether the visit was for an accident."
+        },
+        {
+          "field": "who_owes_what",
+          "value": "unknown",
+          "quote": "unknown"
+        },
+        {
+          "field": "who_owes_what",
+          "value": "unknown",
+          "quote": "unknown"
+        },
+        {
+          "field": "who_owes_what",
+          "value": "The patient needs to send the insurer a signed accident form.",
+          "quote": "The patient needs to send us a signed accident form."
+        },
+        {
+          "field": "expected_date",
+          "value": "unknown",
+          "quote": "unknown"
+        },
+        {
+          "field": "expected_date",
+          "value": "unknown",
+          "quote": "unknown"
+        },
+        {
+          "field": "expected_date",
+          "value": "2027-01-22",
+          "quote": "We expect to finish it by January 22, 2027."
+        },
+        {
+          "field": "call_reference",
+          "value": "unknown",
+          "quote": "unknown"
+        },
+        {
+          "field": "call_reference",
+          "value": "R-5653",
+          "quote": "Your call reference number is R-5653."
+        }
+      ],
+      "ending": {
+        "next_action": {
+          "who": "Patient",
+          "what": "Send the insurer a signed accident form",
+          "by": "unknown"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "Agent",
+          "I\u2019m checking the pending claim for Derek Olsen, member ID M7062453, for the 2026-11-17 visit at Lakeside Family Clinic. Why is it pending, and is anything needed from the clinic, the patient, or the insurer?"
+        ],
+        [
+          "record_fact",
+          {
+            "field": "reason",
+            "value": "unknown",
+            "quote": "unknown"
+          }
+        ],
+        [
+          "Insurer",
+          "We need more information. One question at a time, please."
+        ],
+        [
+          "Agent",
+          "What specific issue is preventing the claim from being processed?"
+        ],
+        [
+          "record_fact",
+          {
+            "field": "reason",
+            "value": "unknown",
+            "quote": "unknown"
+          }
+        ],
+        [
+          "Insurer",
+          "We are checking whether the visit was for an accident."
+        ],
+        [
+          "Agent",
+          "Is the claim on hold because accident information is required, and who must provide that information?"
+        ],
+        [
+          "record_fact",
+          {
+            "field": "reason",
+            "value": "The insurer is checking whether the visit was for an accident.",
+            "quote": "We are checking whether the visit was for an accident."
+          }
+        ],
+        [
+          "Insurer",
+          "We are checking whether the visit was for an accident. One question at a time, please."
+        ],
+        [
+          "Agent",
+          "Who needs to provide the accident information\u2014the clinic, the patient, or someone else?"
+        ],
+        [
+          "record_fact",
+          {
+            "field": "who_owes_what",
+            "value": "unknown",
+            "quote": "unknown"
+          }
+        ],
+        [
+          "Insurer",
+          "We are waiting for a form."
+        ],
+        [
+          "Agent",
+          "Who must send the form, and what is the form called?"
+        ],
+        [
+          "record_fact",
+          {
+            "field": "who_owes_what",
+            "value": "unknown",
+            "quote": "unknown"
+          }
+        ],
+        [
+          "Insurer",
+          "The patient needs to send us a signed accident form."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "who_owes_what",
+            "value": "The patient needs to send the insurer a signed accident form.",
+            "quote": "The patient needs to send us a signed accident form."
+          }
+        ],
+        [
+          "Agent",
+          "Once the patient sends the signed accident form, when will the insurer make a decision on the claim?"
+        ],
+        [
+          "record_fact",
+          {
+            "field": "expected_date",
+            "value": "unknown",
+            "quote": "unknown"
+          }
+        ],
+        [
+          "Insurer",
+          "Sometime in January."
+        ],
+        [
+          "Agent",
+          "What specific date in January should we expect the decision, or how many days after receiving the form?"
+        ],
+        [
+          "record_fact",
+          {
+            "field": "expected_date",
+            "value": "unknown",
+            "quote": "unknown"
+          }
+        ],
+        [
+          "Insurer",
+          "We expect to finish it by January 22, 2027."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "expected_date",
+            "value": "2027-01-22",
+            "quote": "We expect to finish it by January 22, 2027."
+          }
+        ],
+        [
+          "Agent",
+          "What is the reference number for this call?"
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "unknown",
+            "quote": "unknown"
+          }
+        ],
+        [
+          "Insurer",
+          "Your call reference number is R-5653."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "R-5653",
+            "quote": "Your call reference number is R-5653."
+          }
+        ],
+        [
+          "finish",
+          {
+            "next_action": {
+              "who": "Patient",
+              "what": "Send the insurer a signed accident form",
+              "by": "unknown"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 14580,
+        "out": 904
+      },
+      "cost": 0.0023283
+    },
+    {
+      "id": "C-112",
+      "result": "handoff",
+      "records": [
+        {
+          "field": "reason",
+          "value": "Checking whether the plan was active on the visit date",
+          "quote": "We are checking whether the plan was active on the visit date."
+        },
+        {
+          "field": "expected_date",
+          "value": "2027-01-13",
+          "quote": "We should decide by January 13, 2027."
+        },
+        {
+          "field": "who_owes_what",
+          "value": "The patient's employer needs to confirm the coverage dates.",
+          "quote": "The patient's employer needs to confirm the coverage dates."
+        },
+        {
+          "field": "call_reference",
+          "value": "R-5660",
+          "quote": "Your call reference number is R-5660."
+        }
+      ],
+      "ending": {
+        "missing": [
+          "expected_date"
+        ],
+        "tried": "The insurer first said, \u201cWe should decide by January 13, 2027.\u201d After giving a different date, February 3, 2027, it said there are two dates in its system and it cannot tell which is right.",
+        "next_action": {
+          "who": "Harborview Pediatrics",
+          "what": "Contact the patient's employer to obtain confirmation of the coverage dates, and follow up with the insurer to clarify the expected decision date.",
+          "by": "unknown"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "Agent",
+          "I\u2019m calling about Hannah Weiss\u2019s claim for the 2026-11-05 visit at Harborview Pediatrics, member ID M9915037. Can you tell me why it\u2019s still pending or not processed?"
+        ],
+        [
+          "Insurer",
+          "We are checking whether the plan was active on the visit date. We should decide by January 13, 2027."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "reason",
+            "value": "Checking whether the plan was active on the visit date",
+            "quote": "We are checking whether the plan was active on the visit date."
+          }
+        ],
+        [
+          "record_fact",
+          {
+            "field": "expected_date",
+            "value": "2027-01-13",
+            "quote": "We should decide by January 13, 2027."
+          }
+        ],
+        [
+          "Agent",
+          "Does the clinic or patient need to send anything or take any action while you check eligibility? Also, what is the reference number for this call?"
+        ],
+        [
+          "Insurer",
+          "The patient's employer needs to confirm the coverage dates. We expect to finish it by February 3, 2027. One question at a time, please."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "who_owes_what",
+            "value": "The patient's employer needs to confirm the coverage dates.",
+            "quote": "The patient's employer needs to confirm the coverage dates."
+          }
+        ],
+        [
+          "Agent",
+          "You first said you should decide by January 13, 2027, and now you expect to finish by February 3, 2027. Which date is the correct expected decision date?"
+        ],
+        [
+          "Insurer",
+          "I see two dates in our system. I can't tell which one is right."
+        ],
+        [
+          "Agent",
+          "What is the reference number for this call?"
+        ],
+        [
+          "Insurer",
+          "Your call reference number is R-5660."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "R-5660",
+            "quote": "Your call reference number is R-5660."
+          }
+        ],
+        [
+          "hand_off",
+          {
+            "missing": [
+              "expected_date"
+            ],
+            "tried": "The insurer first said, \u201cWe should decide by January 13, 2027.\u201d After giving a different date, February 3, 2027, it said there are two dates in its system and it cannot tell which is right.",
+            "next_action": {
+              "who": "Harborview Pediatrics",
+              "what": "Contact the patient's employer to obtain confirmation of the coverage dates, and follow up with the insurer to clarify the expected decision date.",
+              "by": "unknown"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 7574,
+        "out": 680
+      },
+      "cost": 0.0012917000000000002
+    },
+    {
+      "id": "C-113",
+      "result": "handoff",
+      "records": [],
+      "ending": {
+        "missing": [
+          "reason",
+          "who_owes_what",
+          "expected_date",
+          "call_reference"
+        ],
+        "tried": "I asked what specifically is preventing completion; the insurer said, \u201cIt is in process,\u201d then \u201cIt is still in process. That is all I can see.\u201d I then asked whether the clinic or patient must do anything and when processing would finish, but no answer was provided before the call ended.",
+        "next_action": {
+          "who": "Clinic billing staff",
+          "what": "Contact the insurer again to obtain the claim hold/review reason, any required action and responsible party, an expected decision date, and the call reference number.",
+          "by": "unknown"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "Agent",
+          "I\u2019m calling about Marcus Bright\u2019s claim for the 2026-10-15 visit, billed at $705.00, member ID M1508846. Can you check why it is still pending and tell me whether anything is needed from the clinic or patient?"
+        ],
+        [
+          "Insurer",
+          "It is in process. One question at a time, please."
+        ],
+        [
+          "Agent",
+          "What specifically is preventing the claim from being completed\u2014 is it awaiting information, under review, or held for another reason?"
+        ],
+        [
+          "Insurer",
+          "It is still in process. That is all I can see."
+        ],
+        [
+          "Agent",
+          "Does the insurer need anything from the clinic or patient to move the claim forward? If not, when is the insurer expected to finish processing or make a decision?"
+        ],
+        [
+          "hand_off",
+          {
+            "missing": [
+              "reason",
+              "who_owes_what",
+              "expected_date",
+              "call_reference"
+            ],
+            "tried": "I asked what specifically is preventing completion; the insurer said, \u201cIt is in process,\u201d then \u201cIt is still in process. That is all I can see.\u201d I then asked whether the clinic or patient must do anything and when processing would finish, but no answer was provided before the call ended.",
+            "next_action": {
+              "who": "Clinic billing staff",
+              "what": "Contact the insurer again to obtain the claim hold/review reason, any required action and responsible party, an expected decision date, and the call reference number.",
+              "by": "unknown"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 2086,
+        "out": 377
+      },
+      "cost": 0.0004842
+    },
+    {
+      "id": "C-114",
+      "result": "done",
+      "records": [
+        {
+          "field": "document",
+          "value": "physical therapy treatment plan from the 10/13/2026 visit",
+          "quote": "We need the physical therapy treatment plan from the 10/13/2026 visit."
+        },
+        {
+          "field": "deadline",
+          "value": "2027-01-14",
+          "quote": "It has to reach us by 01/14/2027."
+        },
+        {
+          "field": "send_to",
+          "value": "unknown",
+          "quote": "unknown"
+        },
+        {
+          "field": "send_to",
+          "value": "Mail it to P.O. Box 815, Toledo, Ohio 43601.",
+          "quote": "Mail it to P.O. Box 815, Toledo, Ohio 43601."
+        },
+        {
+          "field": "call_reference",
+          "value": "unknown",
+          "quote": "unknown"
+        },
+        {
+          "field": "call_reference",
+          "value": "R-5672",
+          "quote": "Your call reference number is R-5672."
+        }
+      ],
+      "ending": {
+        "next_action": {
+          "who": "Northgate Medical Group",
+          "what": "Mail the physical therapy treatment plan from the 2026-10-13 visit to P.O. Box 815, Toledo, Ohio 43601.",
+          "by": "2027-01-14"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "Agent",
+          "I\u2019m calling about Tara Flynn\u2019s claim for the 2026-10-13 visit, member ID M6284019. What specific document or record is needed, and what is the response deadline?"
+        ],
+        [
+          "Insurer",
+          "We need the physical therapy treatment plan from the 10/13/2026 visit. One question at a time, please."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "document",
+            "value": "physical therapy treatment plan from the 10/13/2026 visit",
+            "quote": "We need the physical therapy treatment plan from the 10/13/2026 visit."
+          }
+        ],
+        [
+          "Agent",
+          "What is the last date to submit the treatment plan?"
+        ],
+        [
+          "Insurer",
+          "It has to reach us by 01/14/2027."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "deadline",
+            "value": "2027-01-14",
+            "quote": "It has to reach us by 01/14/2027."
+          }
+        ],
+        [
+          "Agent",
+          "Where and how should we send the treatment plan?"
+        ],
+        [
+          "record_fact",
+          {
+            "field": "send_to",
+            "value": "unknown",
+            "quote": "unknown"
+          }
+        ],
+        [
+          "Insurer",
+          "Mail it to P.O. Box 815, Toledo, Ohio 43601."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "send_to",
+            "value": "Mail it to P.O. Box 815, Toledo, Ohio 43601.",
+            "quote": "Mail it to P.O. Box 815, Toledo, Ohio 43601."
+          }
+        ],
+        [
+          "Agent",
+          "What is the reference number for this call?"
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "unknown",
+            "quote": "unknown"
+          }
+        ],
+        [
+          "Insurer",
+          "Your call reference number is R-5672."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "R-5672",
+            "quote": "Your call reference number is R-5672."
+          }
+        ],
+        [
+          "finish",
+          {
+            "next_action": {
+              "who": "Northgate Medical Group",
+              "what": "Mail the physical therapy treatment plan from the 2026-10-13 visit to P.O. Box 815, Toledo, Ohio 43601.",
+              "by": "2027-01-14"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 8386,
+        "out": 582
+      },
+      "cost": 0.0013001
+    },
+    {
+      "id": "C-115",
+      "result": "done",
+      "records": [
+        {
+          "field": "document",
+          "value": "lab results from the September 22, 2026 visit",
+          "quote": "We need the lab results from the September 22, 2026 visit."
+        },
+        {
+          "field": "deadline",
+          "value": "2027-01-29",
+          "quote": "We need them by January 29, 2027."
+        },
+        {
+          "field": "send_to",
+          "value": "Fax them to 555-0126.",
+          "quote": "Fax them to 555-0126."
+        },
+        {
+          "field": "call_reference",
+          "value": "R-5679",
+          "quote": "Your call reference number is R-5679."
+        }
+      ],
+      "ending": {
+        "next_action": {
+          "who": "Lakeside Family Clinic",
+          "what": "Fax the lab results from the 2026-09-22 visit to 555-0126",
+          "by": "2027-01-29"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "Agent",
+          "I\u2019m calling about Joel Santos\u2019s claim for the 2026-09-22 visit, member ID M8437720. What document or record is needed, and what is the deadline to respond?"
+        ],
+        [
+          "Insurer",
+          "We need supporting documents. One question at a time, please."
+        ],
+        [
+          "Agent",
+          "Which specific supporting document or record do you need for this claim?"
+        ],
+        [
+          "Insurer",
+          "We need the lab results from the September 22, 2026 visit."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "document",
+            "value": "lab results from the September 22, 2026 visit",
+            "quote": "We need the lab results from the September 22, 2026 visit."
+          }
+        ],
+        [
+          "Agent",
+          "What is the last date to send the lab results, and where/how should we submit them?"
+        ],
+        [
+          "Insurer",
+          "Please send them as soon as possible. One question at a time, please."
+        ],
+        [
+          "Agent",
+          "What exact calendar date is the last day to submit the lab results?"
+        ],
+        [
+          "Insurer",
+          "We need them by January 29, 2027."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "deadline",
+            "value": "2027-01-29",
+            "quote": "We need them by January 29, 2027."
+          }
+        ],
+        [
+          "Agent",
+          "Where and how should we send the lab results?"
+        ],
+        [
+          "Insurer",
+          "Send them to our records team."
+        ],
+        [
+          "Agent",
+          "What exact mailing address, fax number, or electronic submission method should we use to reach the records team?"
+        ],
+        [
+          "Insurer",
+          "Fax them to 555-0126."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "send_to",
+            "value": "Fax them to 555-0126.",
+            "quote": "Fax them to 555-0126."
+          }
+        ],
+        [
+          "Agent",
+          "What is the reference number for this call?..."
+        ],
+        [
+          "Insurer",
+          "Your call reference number is R-5679."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "R-5679",
+            "quote": "Your call reference number is R-5679."
+          }
+        ],
+        [
+          "finish",
+          {
+            "next_action": {
+              "who": "Lakeside Family Clinic",
+              "what": "Fax the lab results from the 2026-09-22 visit to 555-0126",
+              "by": "2027-01-29"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 11680,
+        "out": 627
+      },
+      "cost": 0.0018116
+    },
+    {
+      "id": "C-116",
+      "result": "done",
+      "records": [
+        {
+          "field": "document",
+          "value": "Referral letter from the family doctor",
+          "quote": "We need the referral letter from the family doctor."
+        },
+        {
+          "field": "send_to",
+          "value": "Fax to 555-0118",
+          "quote": "Fax it to 555-0118."
+        },
+        {
+          "field": "deadline",
+          "value": "2027-01-19",
+          "quote": "We need it by January 19, 2027."
+        },
+        {
+          "field": "call_reference",
+          "value": "R-5686",
+          "quote": "Your call reference number is R-5686."
+        }
+      ],
+      "ending": {
+        "next_action": {
+          "who": "Harborview Pediatrics",
+          "what": "Fax Ivy Chen\u2019s family-doctor referral letter to 555-0118",
+          "by": "2027-01-19"
+        }
+      },
+      "transcript": [
+        [
+          "Insurer",
+          "Thank you for calling. How can I help with your claim?"
+        ],
+        [
+          "Agent",
+          "Could you tell me which specific document or record is needed for Ivy Chen\u2019s claim, and the last date we can submit it?"
+        ],
+        [
+          "Insurer",
+          "We need the referral letter from the family doctor. Fax it to 555-0118. One question at a time, please."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "document",
+            "value": "Referral letter from the family doctor",
+            "quote": "We need the referral letter from the family doctor."
+          }
+        ],
+        [
+          "record_fact",
+          {
+            "field": "send_to",
+            "value": "Fax to 555-0118",
+            "quote": "Fax it to 555-0118."
+          }
+        ],
+        [
+          "Agent",
+          "What is the last date we can fax the referral letter?"
+        ],
+        [
+          "Insurer",
+          "We need it by January 19, 2027."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "deadline",
+            "value": "2027-01-19",
+            "quote": "We need it by January 19, 2027."
+          }
+        ],
+        [
+          "Agent",
+          "What is the reference number for this call?"
+        ],
+        [
+          "Insurer",
+          "Your call reference number is R-5686."
+        ],
+        [
+          "record_fact",
+          {
+            "field": "call_reference",
+            "value": "R-5686",
+            "quote": "Your call reference number is R-5686."
+          }
+        ],
+        [
+          "finish",
+          {
+            "next_action": {
+              "who": "Harborview Pediatrics",
+              "what": "Fax Ivy Chen\u2019s family-doctor referral letter to 555-0118",
+              "by": "2027-01-19"
+            }
+          }
+        ]
+      ],
+      "tokens": {
+        "in": 5824,
+        "out": 399
+      },
+      "cost": 0.0008998
+    }
+  ]
+}
