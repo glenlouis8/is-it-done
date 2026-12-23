@@ -20,7 +20,7 @@ What we did, what broke, and what is still open. Newest at the bottom of each ta
 | 6 | Dec 22 | Read the AI calls together, check they feel real | done |
 | 7 | Dec 22 | Done check in `check.py`: code that blocks a wrong "done" | done. Rule 1 (insurer must have said it) built. Rule 2 (value must match quote; dates in six styles) built and switched on. Rule 3 (no finish with facts missing) built. Rule 4 (insurer's dates disagree) built. Skipped with Glen: forced hand off after two tries, no saved call (128) ever got stuck |
 | 8 | | 40 stories and a scorecard | **we are here**. 25 practice stories written: 5 kinds x 5 bot behaviors, 7 must end in handoff. Scorecard built in `score.py`. Practice runs with and without the check done. 15 locked stories written in `locked.yaml` after the agent was final, NOT run yet |
-| 9 | | Fix, then run the 15 locked stories | not started |
+| 9 | Dec 23 | Ran the 15 locked stories, once: 3 times each, both models, check off and on, 180 calls, $2.52 (runs 2026-12-23_1558* and 1559*) | done, see problem 34. Agent, check and stories stay as they are |
 | 10 | | Results page, README, video | not started |
 
 ## Problems
@@ -60,6 +60,11 @@ What we did, what broke, and what is still open. Newest at the bottom of each ta
 | 31 | Dec 23 | Review, limits plain Python can't fix: "Do not send a corrected claim" would pass as "corrected claim". hand_off is never checked, so Agent can give up without asking for something (Hannah, on hold, two dates) | known limits, for README |
 | 32 | Dec 23 | Same 150 calls after fixes 28 to 30 (small model, runs after 15:30): check off 69 of 75 right with 3 false done, check on 73 of 75 right with 1 false done. Questions per call 6.3 and 5.9. The clearer instruction helped both sides, most of all with the check off, so the gap is much smaller than in 27. Our confusing instruction had caused many of the earlier false dones | this replaces 27. Too few false dones to say much. Don't tune anything to widen the gap |
 | 33 | Dec 23 | Agent and Checker called final with Glen, after the line about pending claims. Last check on practice stories (small model, 32 calls each way): check on 32 right, check off 28 right with 2 false done | don't change agent.py, check.py or score.py rules after the locked stories are run |
+| 34 | Dec 23 | Locked result as first scored. Small model: check off 40 of 45 right, 4 false done; check on 43 of 45, 1 false done. Big model: check off 42 of 45, 3 false done; check on 44 of 45, 0 false done, 1 incomplete handoff | keep these numbers |
+| 35 | Dec 23 | The big model's 3 false dones are the scorecard's fault. The answer was right in other words ("4 therapy units, exceeding the daily limit of 3", "after the filing deadline"). Corrected, big model: check off 45 of 45, check on 44 of 45. The small model's marks do not change | publish both, with the reason |
+| 36 | Dec 23 | The big model's only miss with the check on was caused by the check. Kevin (denied, coverage ended): the insurer said "the visit date", Agent wrote 2026-10-07, which the clinic already knew, and rule 2 blocked it | don't fix after the exam. Say it openly in the README |
+| 37 | Dec 23 | Wrote README.md from saved runs, and added `--small` to `run.py` so anyone can run the small model. First draft said the clearer instruction helped more than the check; the runs only support "about as much" | fixed before publishing |
+| 38 | Dec 23 | Reworked README for a job application: main picture from a real exam call (Noah, paid but missing) where the check blocked five made-up quotes and all five facts ended right | done, numbers unchanged |
 
 ## Decisions to make
 

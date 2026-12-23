@@ -3,6 +3,8 @@
 All claims:  uv run --env-file .env python run.py
 Some:        uv run --env-file .env python run.py C-102 C-105
 No check:    uv run --env-file .env python run.py --no-check
+Locked:      uv run --env-file .env python run.py --locked
+Small model: uv run --env-file .env python run.py --small
 """
 
 import json
@@ -14,7 +16,7 @@ from pathlib import Path
 import yaml
 from openai import OpenAI
 
-from agent import AGENT_MODEL, make_call
+import agent
 from bot import BOT_MODEL, GREETING, InsurerBot
 
 # Dollars per million tokens (in, out), from OpenAI's models page, December 21, 2026.
@@ -28,7 +30,7 @@ def cost(model, tokens):
 
 def run_claim(claim, data, client, use_check):
     bot = InsurerBot(claim, client)
-    call = make_call(
+    call = agent.make_call(
         client=client,
         ask=bot.ask,
         greeting=GREETING,
@@ -38,7 +40,7 @@ def run_claim(claim, data, client, use_check):
         required=data["required_facts"][claim["kind"]],
         use_check=use_check,
     )
-    call["cost"] = cost(AGENT_MODEL, call["tokens"]) + cost(BOT_MODEL, bot.tokens)
+    call["cost"] = cost(agent.AGENT_MODEL, call["tokens"]) + cost(BOT_MODEL, bot.tokens)
     return {"id": claim["id"], **call}
 
 
@@ -58,9 +60,12 @@ def show(call, claim):
 
 def main():
     data = yaml.safe_load(Path("claims.yaml").read_text())
-    claims = {claim["id"]: claim for claim in data["claims"]}
+    stories = yaml.safe_load(Path("locked.yaml").read_text()) if "--locked" in sys.argv else data
+    claims = {claim["id"]: claim for claim in stories["claims"]}
     use_check = "--no-check" not in sys.argv
-    wanted = [arg for arg in sys.argv[1:] if arg != "--no-check"] or list(claims)
+    if "--small" in sys.argv:
+        agent.AGENT_MODEL = "gpt-6-luna"
+    wanted = [arg for arg in sys.argv[1:] if not arg.startswith("--")] or list(claims)
     if unknown := [claim_id for claim_id in wanted if claim_id not in claims]:
         sys.exit(f"No claim {', '.join(unknown)}. Choose from: {', '.join(claims)}")
 
@@ -75,7 +80,7 @@ def main():
     # %f is the split second, so two runs that end together never overwrite each other
     path = Path("runs") / f"{datetime.now():%Y-%m-%d_%H%M%S_%f}.json"
     path.parent.mkdir(exist_ok=True)
-    path.write_text(json.dumps({"agent_model": AGENT_MODEL, "bot_model": BOT_MODEL, "done_check": use_check, "calls": calls}, indent=2))
+    path.write_text(json.dumps({"agent_model": agent.AGENT_MODEL, "bot_model": BOT_MODEL, "done_check": use_check, "calls": calls}, indent=2))
     print(f"Saved to {path}")
 
 

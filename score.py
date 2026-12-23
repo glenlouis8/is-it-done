@@ -48,8 +48,10 @@ def mark_call(call, claim):
 def main():
     if len(sys.argv) < 2:
         sys.exit("Usage: uv run python score.py runs/<file>.json ...")
-    with open("claims.yaml") as f:
-        claims = {claim["id"]: claim for claim in yaml.safe_load(f)["claims"]}
+    claims = {}
+    for path in ("claims.yaml", "locked.yaml"):
+        with open(path) as f:
+            claims |= {claim["id"]: claim for claim in yaml.safe_load(f)["claims"]}
 
     marks = {}  # one count for each model, with and without the check
     for path in sys.argv[1:]:
